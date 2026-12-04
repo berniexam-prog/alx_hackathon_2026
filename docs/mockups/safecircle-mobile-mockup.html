@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeCircle mobile app — clickable mockup</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf6fb;
+      --surface: #ffffff;
+      --text: #2a1d33;
+      --muted: #6f6279;
+      --accent: #6d3fa0;
+      --tint: #efe5f7;
+      --danger: #d6336c;
+      --safe: #1b7a62;
+      --border: #e4d8ec;
+      --shadow: 0 24px 70px rgba(42, 29, 51, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px;
+      background: #f0ebf2;
+      color: var(--text);
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .prototype-header {
+      width: min(940px, 100%);
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .prototype-header h1 { margin: 0 0 4px; font-size: 17px; }
+    .prototype-header p { margin: 0; color: #665c6c; font-size: 13px; }
+
+    .prototype-tag {
+      flex: 0 0 auto;
+      border: 1px solid #d6c6e0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      color: #63427f;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .device {
+      width: min(390px, 100%);
+      height: min(820px, calc(100vh - 112px));
+      min-height: 620px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 8px solid #211b24;
+      border-radius: 40px;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .device.dark {
+      color-scheme: dark;
+      --bg: #171120;
+      --surface: #221a2e;
+      --text: #f3ecf8;
+      --muted: #a99bb8;
+      --accent: #b98cf0;
+      --tint: #2d2240;
+      --danger: #ff5c93;
+      --safe: #4cd3ae;
+      --border: #3a2d4d;
+    }
+
+    .status-bar {
+      height: 34px;
+      padding: 9px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .app {
+      height: calc(100% - 34px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .topbar {
+      min-height: 55px;
+      padding: 9px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--accent);
+      font-size: 13px;
+    }
+
+    .top-actions { display: flex; gap: 7px; }
+    .icon-button {
+      min-width: 35px;
+      min-height: 35px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 17px 18px;
+      overscroll-behavior: contain;
+    }
+
+    .screen h1 { margin: 0 0 7px; font-size: 23px; line-height: 1.18; letter-spacing: -.03em; }
+    .screen h2 { margin: 0 0 7px; font-size: 16px; }
+    .screen p { color: var(--muted); }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--accent) !important;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .intro { margin: 0 0 17px; font-size: 13px; }
+    .hero {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--surface), var(--tint));
+    }
+
+    .hero p { margin: 7px 0 14px; font-size: 13px; }
+    .button-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    .button {
+      min-height: 43px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      color: var(--text);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .button.primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .button.sos { border-color: var(--danger); color: #fff; background: var(--danger); }
+    .button.safe { border-color: var(--safe); color: #fff; background: var(--safe); }
+    .button.ghost { background: transparent; }
+    .button.full { width: 100%; }
+    .button.small { min-height: 35px; padding: 7px 10px; font-size: 12px; }
+    .button:focus-visible, .icon-button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline-offset: 2px;
+    }
+
+    .section-heading {
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-heading h2 { margin: 0; }
+    .text-button {
+      border: 0;
+      padding: 3px 0;
+      color: var(--accent);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text);
+      background: var(--surface);
+      text-align: left;
+    }
+
+    .card strong { display: block; margin: 9px 0 4px; font-size: 13px; }
+    .card span { display: block; color: var(--muted); font-size: 11px; }
+    .card-symbol {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--tint);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .notice, .success, .warning {
+      margin: 12px 0;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 12px;
+    }
+
+    .success { border-color: color-mix(in srgb, var(--safe) 40%, var(--border)); color: var(--safe); }
+    .warning { border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); color: var(--text); }
+    .stack { display: grid; gap: 10px; }
+    .field { display: grid; gap: 5px; }
+    .field label { color: var(--text); font-size: 12px; font-weight: 700; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
+    .inline-check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; }
+    .inline-check input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-row .button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--tint); }
+
+    .list-item {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .list-item + .list-item { margin-top: 9px; }
+    .list-item strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .list-item p { margin: 0; font-size: 12px; }
+    .empty-state {
+      padding: 24px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .empty-state .card-symbol { margin: 0 auto 10px; }
+    .empty-state p { margin: 5px 0 13px; font-size: 12px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--tint);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .bottom-nav {
+      min-height: 62px;
+      padding: 6px 9px 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav-button {
+      border: 0;
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .nav-button span { display: block; margin-bottom: 2px; font-size: 16px; }
+    .nav-button[aria-current="page"] { color: var(--accent); background: var(--tint); }
+
+    .overlay {
+      position: absolute;
+      inset: 34px 0 0;
+      z-index: 4;
+      display: grid;
+      align-items: end;
+      background: rgba(25, 16, 31, .48);
+    }
+
+    .dialog {
+      max-height: 92%;
+      overflow-y: auto;
+      padding: 20px 18px 24px;
+      border-radius: 22px 22px 0 0;
+      color: var(--text);
+      background: var(--bg);
+      box-shadow: 0 -12px 35px rgba(0, 0, 0, .12);
+    }
+
+    .dialog-head {
+      margin-bottom: 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dialog-head h2 { margin: 0; font-size: 19px; }
+    .dialog-head p { margin: 4px 0 0; font-size: 12px; }
+    .close-button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .prototype-controls {
+      width: min(940px, 100%);
+      margin: 18px auto 0;
+      padding: 12px 14px;
+      border: 1px solid #ddd2e1;
+      border-radius: 14px;
+      color: #665c6c;
+      background: rgba(255,255,255,.72);
+      font-size: 12px;
+    }
+
+    .prototype-controls strong { color: #33293a; }
+    .quick-exit {
+      position: absolute;
+      inset: 34px 0 0;
+      z-index: 6;
+      background: #f7f5f2;
+      touch-action: manipulation;
+    }
+
+    .device.dark .quick-exit { background: #f7f5f2; }
+    .quick-instruction { margin-top: 7px; font-size: 11px; }
+    .spacer { height: 5px; }
+
+    @media (max-width: 520px) {
+      body { padding: 0; background: var(--bg); }
+      .prototype-header { margin: 0; padding: 10px 14px; background: var(--surface); }
+      .prototype-header p { font-size: 11px; }
+      .prototype-tag { font-size: 9px; }
+      .device {
+        width: 100%;
+        height: calc(100dvh - 58px);
+        min-height: 560px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .prototype-controls { margin: 0; border-radius: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="prototype-header">
+    <div>
+      <h1>SafeCircle mobile app</h1>
+      <p>Clickable draft for native iOS and Android review</p>
+    </div>
+    <span class="prototype-tag">Not the app</span>
+  </header>
+
+  <main>
+    <div class="device" id="device">
+      <div class="status-bar" aria-hidden="true"><span>9:41</span><span>● ● ● &nbsp; 100%</span></div>
+      <div id="appRoot"></div>
+      <div id="overlayRoot"></div>
+    </div>
+    <aside class="prototype-controls">
+      <strong>Prototype notes:</strong> use the app controls to move between screens and states. Sample image outcomes are illustrative only; no device photo, message, or real location is accessed. The sample Google Maps link opens a public demo location if selected. Quick exit is blank by design; long-press inside the phone to return.
+      <div class="quick-instruction">Location and hotline details are placeholders until verified. The location preview discloses Google Maps before handoff.</div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      var state = {
+        screen: "home",
+        modal: "",
+        dark: false,
+        quickExit: false,
+        sosPhone: "",
+        locationIncluded: false,
+        locationFailure: false,
+        channel: "",
+        handoffUnavailable: false,
+        imageReference: false,
+        imageCandidate: false,
+        imageResult: "",
+        imageError: false,
+        imageLoading: false,
+        evidenceSaved: false,
+        evidenceBusy: false,
+        evidenceError: false,
+        evidenceConfirmDelete: false,
+        evidenceConfirmClear: false,
+        reportLink: "",
+        reportReason: "",
+        reportCopied: false,
+        reportCopyError: false
+      };
+
+      var root = document.getElementById("appRoot");
+      var overlayRoot = document.getElementById("overlayRoot");
+      var device = document.getElementById("device");
+      var imageTimer;
+      var evidenceTimer;
+      var longPressTimer;
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      function button(label, action, kind, extra) {
+        return '<button class="button ' + (kind || "") + '" data-action="' + action + '" ' + (extra || "") + '>' + label + '</button>';
+      }
+
+      function card(title, description, symbol, action) {
+        return '<button class="card" data-action="' + action + '"><span class="card-symbol" aria-hidden="true">' + symbol + '</span><strong>' + title + '</strong><span>' + description + '</span></button>';
+      }
+
+      function navButton(label, symbol, screen) {
+        var current = state.screen === screen ? ' aria-current="page"' : "";
+        return '<button class="nav-button" data-action="go-' + screen + '"' + current + '><span aria-hidden="true">' + symbol + '</span>' + label + '</button>';
+      }
+
+      function reportDraft() {
+        return "Hello, I’m reporting this content for review: " + state.reportLink +
+          ". It involves " + state.reportReason +
+          ". Please review it under TikTok’s policies. Thank you.";
+      }
+
+      function homeScreen() {
+        return '<p class="eyebrow">A calmer next step</p>' +
+          '<section class="hero"><h1>You deserve to feel safer online.</h1><p>Tools for protecting yourself, getting help, and keeping evidence close.</p><div class="button-row">' +
+          button("Get help now", "sos", "sos") + button("Explore tools", "go-protect", "ghost") +
+          '</div></section><div class="section-heading"><h2>Your support tools</h2></div>' +
+          '<div class="card-grid">' +
+          card("Image Shield", "Check an image on this device", "IS", "go-image") +
+          card("Evidence Vault", "Keep screenshots in one place", "EV", "go-evidence") +
+          card("Report Helper", "Prepare a TikTok report", "RH", "go-report") +
+          card("Find support", "Counselors and hotline", "?", "go-help") +
+          '</div>';
+      }
+
+      function protectScreen() {
+        return '<p class="eyebrow">Protect</p><h1>Your tools, in one place.</h1><p class="intro">Choose what would help right now. Your images and evidence stay on this device.</p>' +
+          '<div class="stack">' +
+          '<section class="list-item"><strong>Image Shield</strong><p>Compare images on-device. Sample demo only; it does not block real social platforms.</p><div class="spacer"></div>' + button("Open Image Shield", "go-image", "primary") + '</section>' +
+          '<section class="list-item"><strong>Evidence Vault</strong><p>Save a screenshot and remove it whenever you choose.</p><div class="spacer"></div>' + button("Open Evidence Vault", "go-evidence") + '</section>' +
+          '<section class="list-item"><strong>Report Helper</strong><p>Prepare, review, and copy a TikTok report draft.</p><div class="spacer"></div>' + button("Open Report Helper", "go-report") + '</section>' +
+          '</div>';
+      }
+
+      function helpScreen() {
+        return '<p class="eyebrow">Help</p><h1>You do not have to figure it out alone.</h1><p class="intro">Choose an immediate next step or explore support options.</p>' +
+          '<div class="stack">' +
+          '<section class="list-item"><span class="pill">Team integration pending</span><strong style="margin-top:8px">AI support companion</strong><p>The companion is being built by your team. Its conversation and safety behavior are not part of this mockup.</p></section>' +
+          '<section class="list-item"><strong>Speak with a counselor</strong><p>Demo listings only; contact details will be added after team review.</p><div class="spacer"></div>' + button("View counselor listings", "counselors") + '</section>' +
+          '<section class="list-item"><strong>Ethiopia support information</strong><p>Verified hotline and emergency details are not yet approved. No numbers are shown in this draft.</p><div class="spacer"></div>' + button("Emergency call options", "emergency") + '</section>' +
+          '</div>';
+      }
+
+      function imageScreen() {
+        var result = "";
+        if (state.imageLoading) {
+          result = '<div class="notice" role="status">Checking both images on this device…</div>';
+        } else if (state.imageError) {
+          result = '<div class="warning" role="alert">We could not check this image. Try another image.</div>';
+        } else if (state.imageResult === "blocked") {
+          result = '<div class="warning" role="status"><strong>Match found.</strong> The image looks similar to your protected image.</div>';
+        } else if (state.imageResult === "allowed") {
+          result = '<div class="success" role="status"><strong>No match found.</strong> This image looks different from your protected image.</div>';
+        }
+
+        return '<p class="eyebrow">Protect / Image Shield</p><h1>Check an image</h1><p class="intro">Images are compared on this device and are never uploaded.</p>' +
+          '<div class="stack">' +
+          '<section class="list-item"><strong>1. Your protected image</strong><p>' + (state.imageReference ? "Sample image selected" : "Choose the image you want to protect.") + '</p><div class="spacer"></div>' + button(state.imageReference ? "Change sample" : "Choose image", "image-reference") + '</section>' +
+          '<section class="list-item"><strong>2. Image to check</strong><p>' + (state.imageCandidate ? "Sample image selected" : "Choose an image to compare.") + '</p><div class="spacer"></div>' + button(state.imageCandidate ? "Change sample" : "Choose image", "image-candidate") + '</section>' +
+          '<div class="notice">This prototype uses fictional sample outcomes. It does not read photos from your device.</div>' +
+          '<div class="button-row">' + button("Same image", "compare-same", "small") + button("Resized", "compare-resized", "small") + button("Light crop", "compare-crop", "small") + button("Unrelated", "compare-unrelated", "small") + '</div>' +
+          '<div class="button-row">' + button("Show error state", "compare-error", "small ghost") + '</div>' + result +
+          '</div>';
+      }
+
+      function evidenceScreen() {
+        if (!state.evidenceSaved) {
+          return '<p class="eyebrow">Protect / Evidence Vault</p><h1>Your evidence, on this device.</h1><p class="intro">Items stay here until you delete them. No automatic expiry.</p>' +
+            '<div class="empty-state"><span class="card-symbol" aria-hidden="true">EV</span><h2>Your vault is empty</h2><p>Add a screenshot when you are ready. This prototype does not access your photos.</p>' +
+            (state.evidenceBusy ? '<div class="notice" role="status">Saving sample evidence…</div>' : button("Add sample screenshot", "evidence-add", "primary")) +
+            '<div class="spacer"></div>' + button("Preview storage error", "evidence-error", "ghost small") + '</div>' +
+            (state.evidenceError ? '<div class="warning" role="alert">We could not save this item. Your evidence has not been added.</div>' : "") +
+            '<div class="notice">Backups: the app will explain what can and cannot be excluded before evidence is stored.</div>';
+        }
+        return '<p class="eyebrow">Protect / Evidence Vault</p><h1>Evidence Vault</h1><p class="intro">1 item saved on this device.</p>' +
+          '<section class="list-item"><span class="pill">Saved just now</span><strong style="margin-top:8px">Sample screenshot</strong><p>Added today · source link not provided</p><div class="spacer"></div><div class="button-row">' +
+          button("Review", "evidence-review", "small") + button("Delete", "evidence-delete", "small ghost") + '</div></section>' +
+          (state.evidenceConfirmDelete ? '<div class="warning" role="alert">Delete this item from this device? This cannot be undone.<div class="spacer"></div><div class="button-row">' + button("Keep item", "evidence-keep", "small") + button("Delete item", "evidence-confirm-delete", "small sos") + '</div></div>' : "") +
+          (state.evidenceConfirmClear ? '<div class="warning" role="alert">Clear all evidence from this device? This cannot be undone.<div class="spacer"></div><div class="button-row">' + button("Keep items", "evidence-keep", "small") + button("Clear vault", "evidence-confirm-clear", "small sos") + '</div></div>' : "") +
+          '<div class="section-heading"><h2>Vault controls</h2></div>' + button("Clear vault", "evidence-clear", "ghost small");
+      }
+
+      function reportScreen() {
+        return '<p class="eyebrow">Protect / Report Helper</p><h1>Prepare a TikTok report</h1><p class="intro">This draft is for you to review and copy. SafeCircle does not submit it.</p>' +
+          '<div class="stack">' +
+          '<div class="field"><label for="reportLink">Content link</label><input id="reportLink" type="url" autocomplete="off" placeholder="Paste a TikTok link" value="' + escapeHtml(state.reportLink) + '"></div>' +
+          '<div class="field"><label for="reportReason">Brief reason</label><textarea id="reportReason" placeholder="Describe the concern briefly">' + escapeHtml(state.reportReason) + '</textarea></div>' +
+          '<div class="field"><label for="reportDraft">Review your draft</label><textarea id="reportDraft" readonly>' + escapeHtml(reportDraft()) + '</textarea></div>' +
+          button("Copy draft", "report-copy", "primary full") +
+          (state.reportCopied ? '<div class="success" role="status">Draft copied in this prototype.</div>' : "") +
+          (state.reportCopyError ? '<div class="warning" role="alert">Copy did not complete. Try again or select and copy the draft yourself.</div>' : "") +
+          button("Preview clipboard error", "report-copy-error", "ghost small full") +
+          '<div class="notice">Your link and reason clear when you leave this screen. Copy only if you choose.</div>' +
+          '</div>';
+      }
+
+      function counselorsScreen() {
+        return '<p class="eyebrow">Help / Counselors</p><h1>Support options</h1><p class="intro">Fictional demo listings. No real contact details are included.</p>' +
+          '<div class="list-item"><span class="pill">Demo listing</span><strong style="margin-top:8px">Community support counselor</strong><p>Online safety and wellbeing · Addis Ababa</p></div>' +
+          '<div class="list-item"><span class="pill">Demo listing</span><strong style="margin-top:8px">Digital rights support</strong><p>Online harassment resources · Ethiopia</p></div>' +
+          '<div class="notice">These mock listings are not a booking service. Verified hotline information will be added after team approval.</div>';
+      }
+
+      function emergencyScreen() {
+        return '<p class="eyebrow">Help / Emergency</p><h1>Immediate help</h1><p class="intro">The emergency number and hotline have not been verified for this demo yet.</p>' +
+          '<div class="warning"><strong>Number not available in this draft.</strong><p>SafeCircle will not show an unverified number. Ask the team to confirm an authoritative Ethiopia-specific source.</p></div>' +
+          button("Open SOS options", "sos", "sos full");
+      }
+
+      var screens = {
+        home: homeScreen,
+        protect: protectScreen,
+        help: helpScreen,
+        image: imageScreen,
+        evidence: evidenceScreen,
+        report: reportScreen,
+        counselors: counselorsScreen,
+        emergency: emergencyScreen
+      };
+
+      function renderModal() {
+        if (!state.modal) return "";
+        if (state.modal === "sos") {
+          var locationBlock = "";
+          if (state.locationIncluded && !state.locationFailure) {
+            locationBlock = '<div class="notice"><strong>Location preview (sample only)</strong><p>Mock location · no device location is accessed.</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Addis+Ababa+sample" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Preview sample Google Maps location</a></p><p>Opening a real SOS link shares your coordinates with Google Maps.</p></div>';
+          } else if (state.locationIncluded && state.locationFailure) {
+            locationBlock = '<div class="warning" role="alert">We couldn’t add your location. You can continue without it.<div class="spacer"></div>' + button("Continue without location", "sos-continue-no-location", "small") + '</div>';
+          }
+          var handoffError = state.handoffUnavailable
+            ? '<div class="warning" role="alert">' + (state.channel === "whatsapp" ? "WhatsApp" : "SMS") + ' is unavailable. Choose another option yourself; SafeCircle will not switch channels.</div>'
+            : "";
+          var channelLabel = state.channel === "sms" ? "SMS" : (state.channel === "whatsapp" ? "WhatsApp" : "a message app");
+          var handoffDisabled = state.channel ? "" : "disabled";
+          return '<div class="overlay" data-action="overlay-dismiss"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="sosTitle">' +
+            '<div class="dialog-head"><div><h2 id="sosTitle">Get help now</h2><p>Review and send the message yourself.</p></div><button class="close-button" data-action="close-modal" aria-label="Close">×</button></div>' +
+            '<div class="stack">' +
+            '<div class="field"><label for="sosPhone">Trusted contact phone number</label><input id="sosPhone" type="tel" autocomplete="off" placeholder="+251 …" value="' + escapeHtml(state.sosPhone) + '"></div>' +
+            '<label class="inline-check"><input id="includeLocation" type="checkbox" ' + (state.locationIncluded ? "checked" : "") + '><span>Include my current location <span class="pill">Off by default</span></span></label>' +
+            locationBlock +
+            '<div class="field"><label>Choose a message app</label><div class="choice-row"><button class="button" data-action="channel-sms" aria-pressed="' + (state.channel === "sms") + '">SMS</button><button class="button" data-action="channel-whatsapp" aria-pressed="' + (state.channel === "whatsapp") + '">WhatsApp</button></div></div>' +
+            '<div class="notice">“I need help. ' + (state.locationIncluded && !state.locationFailure ? "My current location: [Google Maps link]" : "Please contact me.") + '”</div>' +
+            handoffError +
+            button("Continue to " + channelLabel, "sos-handoff", "sos full", handoffDisabled) +
+            '<div class="notice">The emergency number is pending team verification; no unverified number is shown.</div>' +
+            button("Emergency call (number pending verification)", "emergency-pending", "ghost full", "disabled") +
+            button("Preview location unavailable", "sos-location-failure", "ghost small full") +
+            button("Preview selected app unavailable", "sos-app-unavailable", "ghost small full") +
+            '<p class="intro" style="margin:0">No message is sent automatically. Your number is not saved.</p>' +
+            '</div></section></div>';
+        }
+        if (state.modal === "evidence-review") {
+          return '<div class="overlay" data-action="overlay-dismiss"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle">' +
+            '<div class="dialog-head"><div><h2 id="evidenceTitle">Review sample evidence</h2><p>Stored locally in the real app.</p></div><button class="close-button" data-action="close-modal" aria-label="Close">×</button></div>' +
+            '<div class="empty-state"><span class="card-symbol">IMG</span><strong>Sample screenshot preview</strong><p>Placeholder only; no real photo is embedded in this mockup.</p></div>' +
+            '</section></div>';
+        }
+        return "";
+      }
+
+      function render() {
+        device.classList.toggle("dark", state.dark);
+        if (state.quickExit) {
+          root.innerHTML = "";
+          overlayRoot.innerHTML = '<div class="quick-exit" id="quickExitSurface" role="button" tabindex="0" aria-label="Long-press to return to SafeCircle"></div>';
+          return;
+        }
+        overlayRoot.innerHTML = renderModal();
+        root.innerHTML = '<div class="app"><header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">S</span>SafeCircle</div>' +
+          '<div class="top-actions"><button class="icon-button" data-action="theme" aria-label="Toggle light and dark appearance">' + (state.dark ? "Light" : "Dark") + '</button>' +
+          '<button class="icon-button" data-action="quick-exit" aria-label="Quick exit">Exit</button></div></header>' +
+          '<section class="screen" id="screenContent">' + (screens[state.screen] || homeScreen)() + '</section>' +
+          '<nav class="bottom-nav" aria-label="Main navigation">' + navButton("Home", "⌂", "home") + navButton("Protect", "◈", "protect") + navButton("Help", "?", "help") + '</nav></div>';
+      }
+
+      function clearReportOnExit(nextScreen) {
+        if (state.screen === "report" && nextScreen !== "report") {
+          state.reportLink = "";
+          state.reportReason = "";
+          state.reportCopied = false;
+        }
+      }
+
+      function go(screen) {
+        clearReportOnExit(screen);
+        state.screen = screen;
+        state.modal = "";
+        render();
+      }
+
+      function compare(result, error) {
+        state.imageReference = true;
+        state.imageCandidate = true;
+        state.imageResult = "";
+        state.imageError = false;
+        state.imageLoading = true;
+        render();
+        clearTimeout(imageTimer);
+        imageTimer = setTimeout(function () {
+          state.imageLoading = false;
+          state.imageError = !!error;
+          state.imageResult = error ? "" : result;
+          render();
+        }, 450);
+      }
+
+      function handleAction(action) {
+        if (action === "go-home") return go("home");
+        if (action === "go-protect") return go("protect");
+        if (action === "go-help") return go("help");
+        if (action === "go-image") return go("image");
+        if (action === "go-evidence") return go("evidence");
+        if (action === "go-report") return go("report");
+        if (action === "counselors") return go("counselors");
+        if (action === "emergency") return go("emergency");
+        if (action === "sos") {
+          state.modal = "sos";
+          state.sosPhone = "";
+          state.locationIncluded = false;
+          state.locationFailure = false;
+          state.channel = "";
+          state.handoffUnavailable = false;
+          return render();
+        }
+        if (action === "theme") { state.dark = !state.dark; return render(); }
+        if (action === "quick-exit") { state.modal = ""; state.quickExit = true; return render(); }
+        if (action === "close-modal" || action === "overlay-dismiss") {
+          if (state.modal === "sos") {
+            state.sosPhone = "";
+            state.locationIncluded = false;
+            state.locationFailure = false;
+            state.channel = "";
+            state.handoffUnavailable = false;
+          }
+          state.modal = "";
+          return render();
+        }
+        if (action === "image-reference") { state.imageReference = true; state.imageResult = ""; state.imageError = false; return render(); }
+        if (action === "image-candidate") { state.imageCandidate = true; state.imageResult = ""; state.imageError = false; return render(); }
+        if (action === "compare-same" || action === "compare-resized" || action === "compare-crop") return compare("blocked", false);
+        if (action === "compare-unrelated") return compare("allowed", false);
+        if (action === "compare-error") return compare("", true);
+        if (action === "evidence-add") {
+          if (state.evidenceBusy) return;
+          state.evidenceBusy = true;
+          state.evidenceError = false;
+          render();
+          clearTimeout(evidenceTimer);
+          evidenceTimer = setTimeout(function () {
+            state.evidenceBusy = false;
+            state.evidenceSaved = true;
+            render();
+          }, 450);
+          return;
+        }
+        if (action === "evidence-error") { state.evidenceError = true; return render(); }
+        if (action === "evidence-review") { state.modal = "evidence-review"; return render(); }
+        if (action === "evidence-delete") { state.evidenceConfirmDelete = true; return render(); }
+        if (action === "evidence-clear") { state.evidenceConfirmClear = true; return render(); }
+        if (action === "evidence-keep") { state.evidenceConfirmDelete = false; state.evidenceConfirmClear = false; return render(); }
+        if (action === "evidence-confirm-delete" || action === "evidence-confirm-clear") {
+          state.evidenceSaved = false;
+          state.evidenceConfirmDelete = false;
+          state.evidenceConfirmClear = false;
+          return render();
+        }
+        if (action === "channel-sms") { state.channel = "sms"; state.handoffUnavailable = false; return render(); }
+        if (action === "channel-whatsapp") { state.channel = "whatsapp"; state.handoffUnavailable = false; return render(); }
+        if (action === "sos-location-failure") { state.locationIncluded = true; state.locationFailure = true; return render(); }
+        if (action === "sos-continue-no-location") { state.locationIncluded = false; state.locationFailure = false; return render(); }
+        if (action === "sos-app-unavailable") { state.handoffUnavailable = true; return render(); }
+        if (action === "sos-handoff") {
+          var phone = document.getElementById("sosPhone");
+          if (!phone || !phone.value.trim() || !state.channel) {
+            phone && phone.focus();
+            return;
+          }
+          state.modal = "";
+          alert("Prototype only: the real app would open the selected " + (state.channel === "sms" ? "SMS" : "WhatsApp") + " composer for your review. Nothing was sent.");
+          state.sosPhone = "";
+          state.locationIncluded = false;
+          state.locationFailure = false;
+          state.channel = "";
+          state.handoffUnavailable = false;
+          return render();
+        }
+        if (action === "report-copy") {
+          state.reportLink = document.getElementById("reportLink").value;
+          state.reportReason = document.getElementById("reportReason").value;
+          state.reportCopied = true;
+          state.reportCopyError = false;
+          return render();
+        }
+        if (action === "report-copy-error") { state.reportCopied = false; state.reportCopyError = true; return render(); }
+      }
+
+      function handleInput(event) {
+        if (event.target.id === "sosPhone") state.sosPhone = event.target.value;
+        if (event.target.id === "reportLink") state.reportLink = event.target.value;
+        if (event.target.id === "reportReason") state.reportReason = event.target.value;
+        var draft = document.getElementById("reportDraft");
+        if (draft && (event.target.id === "reportLink" || event.target.id === "reportReason")) {
+          draft.value = reportDraft();
+        }
+      }
+
+      function handleChange(event) {
+        if (event.target.id === "includeLocation") {
+          state.locationIncluded = event.target.checked;
+          state.locationFailure = false;
+          render();
+        }
+      }
+
+      root.addEventListener("click", function (event) {
+        var target = event.target.closest("[data-action]");
+        if (!target) return;
+        if (target.dataset.action === "overlay-dismiss" && event.target !== target) return;
+        event.preventDefault();
+        handleAction(target.dataset.action);
+      });
+
+      root.addEventListener("input", handleInput);
+      overlayRoot.addEventListener("input", handleInput);
+      root.addEventListener("change", handleChange);
+      overlayRoot.addEventListener("change", handleChange);
+
+      overlayRoot.addEventListener("click", function (event) {
+        var target = event.target.closest("[data-action]");
+        if (!target) return;
+        if (target.dataset.action === "overlay-dismiss" && event.target !== target) return;
+        event.preventDefault();
+        handleAction(target.dataset.action);
+      });
+
+      function startLongPress(event) {
+        if (!state.quickExit) return;
+        event.preventDefault();
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function () {
+          state.quickExit = false;
+          render();
+        }, 850);
+      }
+
+      function cancelLongPress() {
+        clearTimeout(longPressTimer);
+      }
+
+      overlayRoot.addEventListener("pointerdown", startLongPress);
+      overlayRoot.addEventListener("pointerup", cancelLongPress);
+      overlayRoot.addEventListener("pointercancel", cancelLongPress);
+      overlayRoot.addEventListener("pointerleave", cancelLongPress);
+      overlayRoot.addEventListener("keydown", function (event) {
+        if (state.quickExit && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          state.quickExit = false;
+          render();
+        }
+      });
+
+      render();
+    }());
+  </script>
+</body>
+</html>
