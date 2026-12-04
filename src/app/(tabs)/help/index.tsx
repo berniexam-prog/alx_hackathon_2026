@@ -1,4 +1,6 @@
+import { router } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
 
@@ -32,6 +34,12 @@ export default function HelpScreen() {
           <Text style={[styles.cardDescription, { color: colors.muted }]}>
             Demo listings only; contact details will be added after team review.
           </Text>
+          <ActionButton
+            fullWidth
+            label="View counselor listings"
+            onPress={() => router.push("/help/counselors")}
+            variant="secondary"
+          />
         </View>
         <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>
@@ -40,6 +48,12 @@ export default function HelpScreen() {
           <Text style={[styles.cardDescription, { color: colors.muted }]}>
             Verified hotline and emergency details are not yet approved. No numbers are shown.
           </Text>
+          <ActionButton
+            fullWidth
+            label="Emergency call options"
+            onPress={() => router.push("/help/emergency")}
+            variant="secondary"
+          />
         </View>
       </View>
     </ScreenShell>

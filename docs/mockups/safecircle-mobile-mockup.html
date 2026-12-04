@@ -451,6 +451,7 @@
         evidenceConfirmClear: false,
         reportLink: "",
         reportReason: "",
+        reportDraftOverride: null,
         reportCopied: false,
         reportCopyError: false
       };
@@ -482,8 +483,11 @@
       }
 
       function reportDraft() {
-        return "Hello, I’m reporting this content for review: " + state.reportLink +
-          ". It involves " + state.reportReason +
+        if (state.reportDraftOverride !== null) return state.reportDraftOverride;
+        var link = state.reportLink.trim() || "[content link]";
+        var reason = state.reportReason.trim() || "[brief reason]";
+        return "Hello, I’m reporting this content for review: " + link +
+          ". It involves " + reason +
           ". Please review it under TikTok’s policies. Thank you.";
       }
 
@@ -562,7 +566,7 @@
           '<div class="stack">' +
           '<div class="field"><label for="reportLink">Content link</label><input id="reportLink" type="url" autocomplete="off" placeholder="Paste a TikTok link" value="' + escapeHtml(state.reportLink) + '"></div>' +
           '<div class="field"><label for="reportReason">Brief reason</label><textarea id="reportReason" placeholder="Describe the concern briefly">' + escapeHtml(state.reportReason) + '</textarea></div>' +
-          '<div class="field"><label for="reportDraft">Review your draft</label><textarea id="reportDraft" readonly>' + escapeHtml(reportDraft()) + '</textarea></div>' +
+          '<div class="field"><label for="reportDraft">Review your draft</label><textarea id="reportDraft">' + escapeHtml(reportDraft()) + '</textarea></div>' +
           button("Copy draft", "report-copy", "primary full") +
           (state.reportCopied ? '<div class="success" role="status">Draft copied in this prototype.</div>' : "") +
           (state.reportCopyError ? '<div class="warning" role="alert">Copy did not complete. Try again or select and copy the draft yourself.</div>' : "") +
@@ -654,7 +658,9 @@
         if (state.screen === "report" && nextScreen !== "report") {
           state.reportLink = "";
           state.reportReason = "";
+          state.reportDraftOverride = null;
           state.reportCopied = false;
+          state.reportCopyError = false;
         }
       }
 
@@ -764,6 +770,7 @@
         if (action === "report-copy") {
           state.reportLink = document.getElementById("reportLink").value;
           state.reportReason = document.getElementById("reportReason").value;
+          state.reportDraftOverride = document.getElementById("reportDraft").value;
           state.reportCopied = true;
           state.reportCopyError = false;
           return render();
@@ -773,8 +780,23 @@
 
       function handleInput(event) {
         if (event.target.id === "sosPhone") state.sosPhone = event.target.value;
-        if (event.target.id === "reportLink") state.reportLink = event.target.value;
-        if (event.target.id === "reportReason") state.reportReason = event.target.value;
+        if (event.target.id === "reportLink") {
+          state.reportLink = event.target.value;
+          state.reportDraftOverride = null;
+          state.reportCopied = false;
+          state.reportCopyError = false;
+        }
+        if (event.target.id === "reportReason") {
+          state.reportReason = event.target.value;
+          state.reportDraftOverride = null;
+          state.reportCopied = false;
+          state.reportCopyError = false;
+        }
+        if (event.target.id === "reportDraft") {
+          state.reportDraftOverride = event.target.value;
+          state.reportCopied = false;
+          state.reportCopyError = false;
+        }
         var draft = document.getElementById("reportDraft");
         if (draft && (event.target.id === "reportLink" || event.target.id === "reportReason")) {
           draft.value = reportDraft();

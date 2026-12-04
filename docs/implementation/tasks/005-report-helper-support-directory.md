@@ -1,6 +1,6 @@
 # 005 — Report Helper and support directory
 
-**Status:** PLANNED — no code changes yet.  
+**Status:** IN PROGRESS — implementation and automated verification complete; physical-device acceptance is pending.
 **Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html).  
 **Sources:** [product spec](../../product-specs/safecircle.md), [technical design](../safecircle-mobile-technical-design.md), [decision record](../safecircle-mobile-decision-record.md).
 
@@ -33,3 +33,11 @@ Implement the TikTok Report Helper and static counselor/support listings in Help
 
 - Depends on task 001.
 - Verified hotline details are shared with task 002 and remain a separate precondition for displaying them.
+- The editable preview differs from the original mockup's read-only field; D25 records the owner's decision, and the clickable prototype has been updated to match.
+
+## Verification
+
+- Passed: `npm.cmd run test:report-helper`, `npm.cmd run lint`, `npx.cmd --no-install tsc --noEmit`, and `npx.cmd expo-doctor` (20/20 checks).
+- Passed: iOS and Android JavaScript bundle exports.
+- Browser-checked the clickable mockup: the generated draft updates from inputs, remains editable, the copy simulation retains edits, and leaving/reopening clears the inputs and draft.
+- Pending: install and check on physical iOS and Android devices, including native navigation, clipboard behavior, and small-screen layout. No Android device is connected to this development environment.

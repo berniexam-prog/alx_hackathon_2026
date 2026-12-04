@@ -7,18 +7,22 @@ const tools = [
   {
     title: "Image Shield",
     description: "Check an image on this device",
+    route: null,
   },
   {
     title: "Evidence Vault",
     description: "Keep screenshots in one place",
+    route: null,
   },
   {
     title: "Report Helper",
     description: "Prepare a TikTok report",
+    route: "/protect/report",
   },
   {
     title: "Find support",
     description: "Counselors and hotline",
+    route: "/help",
   },
 ] as const;
 
@@ -55,28 +59,47 @@ export default function HomeScreen() {
 
       <Text style={[styles.sectionTitle, { color: colors.text }]}>Your support tools</Text>
       <View style={styles.cardGrid}>
-        {tools.map((tool) => (
-          <View
-            key={tool.title}
-            style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          >
-            <View style={[styles.cardSymbol, { backgroundColor: colors.tint }]}>
-              <Text style={[styles.cardSymbolText, { color: colors.accent }]}>
-                {tool.title === "Image Shield"
-                  ? "IS"
-                  : tool.title === "Evidence Vault"
-                    ? "EV"
-                    : tool.title === "Report Helper"
-                      ? "RH"
-                      : "?"}
+        {tools.map((tool) => {
+          const destination = tool.route;
+          const content = (
+            <>
+              <View style={[styles.cardSymbol, { backgroundColor: colors.tint }]}>
+                <Text style={[styles.cardSymbolText, { color: colors.accent }]}>
+                  {tool.title === "Image Shield"
+                    ? "IS"
+                    : tool.title === "Evidence Vault"
+                      ? "EV"
+                      : tool.title === "Report Helper"
+                        ? "RH"
+                        : "?"}
+                </Text>
+              </View>
+              <Text style={[styles.cardTitle, { color: colors.text }]}>{tool.title}</Text>
+              <Text style={[styles.cardDescription, { color: colors.muted }]}>
+                {tool.description}
               </Text>
+            </>
+          );
+          const style = [
+            styles.card,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ];
+
+          return destination ? (
+            <Pressable
+              accessibilityRole="button"
+              key={tool.title}
+              onPress={() => router.push(destination)}
+              style={style}
+            >
+              {content}
+            </Pressable>
+          ) : (
+            <View key={tool.title} style={style}>
+              {content}
             </View>
-            <Text style={[styles.cardTitle, { color: colors.text }]}>{tool.title}</Text>
-            <Text style={[styles.cardDescription, { color: colors.muted }]}>
-              {tool.description}
-            </Text>
-          </View>
-        ))}
+          );
+        })}
       </View>
     </ScreenShell>
   );

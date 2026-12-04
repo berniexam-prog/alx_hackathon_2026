@@ -1,6 +1,6 @@
 # SafeCircle mobile — task sequence and readiness
 
-**Status:** Task 001 is implemented pending physical-device acceptance; remaining tasks are planned. The owner approved the clickable mockup on 2026-12-04.
+**Status:** Task 001 is implemented pending physical-device acceptance; Task 005 is in progress. The owner approved the clickable mockup on 2026-12-04.
 **Approved visual baseline:** [clickable mobile mockup](../mockups/safecircle-mobile-mockup.html).  
 **Sources:** [product spec](../product-specs/safecircle.md), [architecture](../architecture/01-mobile-app.md), [decision record](./safecircle-mobile-decision-record.md), and [technical design](./safecircle-mobile-technical-design.md).
 

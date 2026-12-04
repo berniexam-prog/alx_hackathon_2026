@@ -1,4 +1,6 @@
+import { router } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
+import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
 
@@ -38,6 +40,14 @@ export default function ProtectScreen() {
             <Text style={[styles.cardDescription, { color: colors.muted }]}>
               {tool.description}
             </Text>
+            {tool.title === "Report Helper" && (
+              <ActionButton
+                fullWidth
+                label="Open Report Helper"
+                onPress={() => router.push("/protect/report")}
+                variant="secondary"
+              />
+            )}
           </View>
         ))}
       </View>
@@ -68,6 +78,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   card: {
+    gap: 8,
     borderRadius: 14,
     borderWidth: 1,
     padding: 14,

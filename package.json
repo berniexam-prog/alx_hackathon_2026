@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/ui": "~58.1.0",
     "expo": "~58.1.1",
+    "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
@@ -38,7 +39,8 @@
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test:report-helper": "tsc --ignoreConfig src/lib/reportHelper.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/reportHelper.test.cjs"
   },
   "private": true
 }

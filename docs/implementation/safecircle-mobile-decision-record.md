@@ -32,6 +32,7 @@
 |D22|Report Helper prepares the editable text “Hello, I’m reporting this content for review: [content link]. It involves [brief reason]. Please review it under TikTok’s policies. Thank you.” It uses placeholders, includes no personal details by default, makes no legal claims, and is copied by the user; the app does not submit it.|2026-12-04|LOCKED|
 |D23|Report Helper keeps the content link and reason only while its screen is open and clears them when the user leaves. Copying is user-initiated and sends the text to the OS clipboard.|2026-12-04|LOCKED|
 |D24|When the user opts in to SOS location sharing, use a Google Maps URL in the preview and message. The user accepts that Google receives the coordinates when the link is opened.|2026-12-04|LOCKED|
+|D25|The generated Report Helper draft is editable inside SafeCircle before the user explicitly copies it. This follows D22 and supersedes the read-only preview in the original clickable mockup.|2026-12-04|LOCKED|
 
 ## Deferred to later phases
 
