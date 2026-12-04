@@ -58,17 +58,17 @@ Follow the design system in the spec (colors, type, spacing, components) and the
 ## 9. Testing and definition of done
 
 - **Test by hand, at minimum:** Image Shield with the same, resized and cropped images and an unrelated image; SOS links and geolocation on a real phone; the AI chat with crisis-language messages.
-- **Run:** lint and `next build` before pushing. *(Exact commands to be added once the project is scaffolded.)*
+- **Run:** lint and `next build` before pushing. _(Exact commands to be added once the project is scaffolded.)_
 - **Done means:** spec met, privacy rules kept, works on mobile, build passes, task doc updated.
 
 ## 10. Shipping
 
 Single deployment: one Vercel project, with preview deploys per PR.
 
-1. **Branch** per feature (`feat/sos`, `feat/image-shield`, …); never commit to `main`. *(Claude may.)*
-2. **Implement and check** per §7 and §9. *(Claude may.)*
-3. **Push the branch.** *(Claude may.)* **Open a PR.** *(Ask first.)*
-4. **A teammate glances at the PR**, then merge. *(Merging needs an explicit go-ahead each time.)*
+1. **Branch** per feature (`feat/sos`, `feat/image-shield`, …); never commit to `main`. _(Claude may.)_
+2. **Implement and check** per §7 and §9. _(Claude may.)_
+3. **Push the branch.** _(Claude may.)_ **Open a PR.** _(Ask first.)_
+4. **A teammate glances at the PR**, then merge. _(Merging needs an explicit go-ahead each time.)_
 5. Vercel deploys `main`. Changing Vercel settings, environment variables or the repo itself needs a go-ahead.
 
 ## Adaptations to the playbook
