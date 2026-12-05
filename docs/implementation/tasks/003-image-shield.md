@@ -102,7 +102,7 @@ At 12: no missed matches on images with content, **0 of 1,766 unrelated pairs bl
 
 **Automated checks (2026-12-05):** `npx tsc --noEmit` passes; `npx expo lint` passes; `npm run test:phash` 8/8; `npx expo export --platform android --platform ios` bundles both and compiles to Hermes bytecode. No `console`, `fetch` or other network call in the Image Shield files. Large photos are decoded natively at ≤ 1024 px (`maxWidth`/`maxHeight`) before the 128 px resize. `npx expo-doctor` not run (needs network; the plan notes it was blocked before too).
 
-**On-device (2026-12-05, Hamza, Android, Expo Go):** partly checked; Hamza reported what he tried passed, but not every check was run. Details to be recorded here.
+**On-device (2026-12-05, Hamza, Android, Expo Go):** partly checked; everything Hamza tried passed, but not every check was run. Details to be recorded here.
 
 **Not yet verified:** iOS; large-photo memory measured (only "not slow" observed); cleanup of cached copies inspected on disk.
 
