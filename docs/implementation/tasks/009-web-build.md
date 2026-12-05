@@ -1,6 +1,6 @@
 # 009 — Website build for the judges
 
-**Status:** LIVE at https://alx-womens-hackathon.expo.app (EAS Hosting, project `billubillalus-team/alx-womens-hackathon`, 2026-12-05). Checked in desktop Chrome and at phone width; real phone and Safari pending. Branch `feat/web`.
+**Status:** LIVE at https://mishigua.expo.app (EAS Hosting, project `billubillalus-team/alx-womens-hackathon`, 2026-12-05). Checked in desktop Chrome and at phone width; real phone and Safari pending. Branch `feat/web`.
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D53**, [technical decisions](../technical-decisions.md) **TD15**.
 
 ## Why

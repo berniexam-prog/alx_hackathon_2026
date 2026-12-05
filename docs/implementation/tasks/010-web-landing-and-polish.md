@@ -1,6 +1,6 @@
 # 010 — Website front page and app screen polish
 
-**Status:** LIVE at https://alx-womens-hackathon.expo.app (EAS Hosting, deployed 2026-12-05 with Hamza's go-ahead). Branch `feat/web-landing` (stacked on `feat/web`). Native device check pending; 7711 shown before team agreement was confirmed (D54).
+**Status:** LIVE at https://mishigua.expo.app (EAS Hosting, deployed 2026-12-05 with Hamza's go-ahead). Branch `feat/web-landing` (stacked on `feat/web`). Native device check pending; 7711 shown before team agreement was confirmed (D54).
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D53**, **D54**; [technical decisions](../technical-decisions.md) **TD16**; design log `docs/design/web-landing-2026-12-05/`.
 
 ## Why
@@ -42,3 +42,7 @@ Hamza's logo replaces the dot fort-gate mark (D55). Source files: `assets/images
 App icon: `assets/images/icon.png`; `ios.icon` (the default `assets/expo.icon`) removed so iOS uses it. Android adaptive icon: new foreground and monochrome, background `#FFFFFF` (the old background image removed). New splash icon and web favicon.
 
 Checked at 360, 390 and 1280 px in light and dark (front page first screen and the app header, at 2×); no console errors or failed requests. In dark mode the logo's black hair and legs are low-contrast on the dark background; the white body and orange petals still carry the shape. The native icons and splash are not checked on a device yet.
+
+## Website address (2026-12-05)
+
+Hamza renamed the EAS Hosting preview subdomain from `alx-womens-hackathon` to `mishigua` in the expo.dev Hosting settings, before the link was submitted. The site is now https://mishigua.expo.app; the same browser test passed there (all routes, Open the app, quick exit, demo with no non-GET requests, no errors). The old address still answered right after the rename, but Expo does not document that it keeps working, and the old name can never be reused. The Expo project and `app.json` slug stay `alx-womens-hackathon` (not shown to users).
