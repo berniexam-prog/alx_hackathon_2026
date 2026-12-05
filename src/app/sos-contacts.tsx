@@ -198,7 +198,7 @@ export default function SosContactsScreen() {
             <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <Text style={[styles.cardTitle, { color: colors.text }]}>No emergency contacts yet</Text>
               <Text style={[styles.small, { color: colors.muted }]}>
-                Add someone you trust. When you hold SOS, your messages app opens with a message to them.
+                Add someone you trust. When you send an SOS, your messages app opens with a message to them.
               </Text>
             </View>
           )}

@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useApp } from "@/components/AppProvider";
-import { SosHoldButton } from "@/components/SosHoldButton";
+import { SosButton } from "@/components/SosButton";
 
 type ScreenShellProps = PropsWithChildren<{
   /** Hide the global SOS button (e.g. on the SOS screen itself). */
@@ -22,7 +22,7 @@ export function ScreenShell({ children, showSos = true }: ScreenShellProps) {
           <Text style={[styles.brandName, { color: colors.text }]}>SafeCircle</Text>
         </View>
         <View style={styles.actions}>
-          {showSos && <SosHoldButton size="compact" />}
+          {showSos && <SosButton size="compact" />}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Switch to ${colorScheme === "dark" ? "light" : "dark"} appearance`}

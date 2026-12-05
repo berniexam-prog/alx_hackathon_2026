@@ -81,7 +81,7 @@ Owned by the other team. Their agreed API and UX/safety handoff is a prerequisit
 
 ## 6. Cross-domain workflows
 
-1. **SOS:** triggered by a 2-second hold in the app or the home-screen widget's 5-second countdown (**D27**, **D33**). The app takes one fresh location fix and opens the SMS composer to all saved contacts with the D35 message and a Google Maps link (**D28**, **D29**, **D24**); the Android demo build sends directly (**D30**). Location failure uses the D15 notice and the no-location message (**D14**, **D15**).
+1. **SOS:** triggered in the app by a tap and the "Send SOS?" confirmation (**D44**), or by the home-screen widget's 5-second countdown (**D27**, **D33**). The app takes one fresh location fix and opens the SMS composer to all saved contacts with the D35 message and a Google Maps link (**D28**, **D29**, **D24**); the Android demo build sends directly (**D30**). Location failure uses the D15 notice and the no-location message (**D14**, **D15**).
 2. **Emergency call:** the app then opens the dialer with 991; the user initiates the call. SafeCircle does not claim that a call was placed or answered (**D31**, **D38**).
 3. **Going out:** one location message to chosen contacts, then local check-in reminders; nobody is alerted automatically (**D34**, **D39**).
 3. **Image Shield:** selected device image → local hash → local comparison → result banner. No image bytes leave the device.

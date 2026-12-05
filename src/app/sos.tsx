@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
@@ -20,18 +20,26 @@ import {
 import { openSms, openUrl, type SmsOutcome } from "@/lib/handoff";
 import { loadSosContacts } from "@/lib/sosContactsStore";
 import type { PendingFix } from "@/lib/sosLocation";
-import { takeFixForSos } from "@/lib/sosSession";
+import { beginEarlyFix, discardEarlyFix, takeFixForSos } from "@/lib/sosSession";
 
-type Phase = "starting" | "locationFailed" | "messaging" | "help";
-type ContactsState = "loaded" | "none" | "error";
+type Phase = "confirm" | "starting" | "locationFailed" | "messaging" | "help";
+type ContactsState = "loading" | "loaded" | "none" | "error";
+type ContactsResult = { saved: SosContact[]; state: Exclude<ContactsState, "loading"> };
+
+function readContacts(): Promise<ContactsResult> {
+  return loadSosContacts().then(
+    (saved): ContactsResult => ({ saved, state: saved.length === 0 ? "none" : "loaded" }),
+    (): ContactsResult => ({ saved: [], state: "error" }),
+  );
+}
 
 // Everything here is transient: contacts list copy, location-derived message and outcomes live
 // only in this screen state and are dropped when it closes. Nothing is logged.
 export default function SosScreen() {
   const { colors } = useApp();
-  const [phase, setPhase] = useState<Phase>("starting");
+  const [phase, setPhase] = useState<Phase>("confirm");
   const [contacts, setContacts] = useState<SosContact[]>([]);
-  const [contactsState, setContactsState] = useState<ContactsState>("loaded");
+  const [contactsState, setContactsState] = useState<ContactsState>("loading");
   const [message, setMessage] = useState(SOS_MESSAGE_NO_LOCATION);
   const [locationIncluded, setLocationIncluded] = useState(false);
   const [smsOutcome, setSmsOutcome] = useState<SmsOutcome | null>(null);
@@ -40,6 +48,7 @@ export default function SosScreen() {
   const mounted = useRef(true);
   const busy = useRef(false);
   const fixRef = useRef<PendingFix | null>(null);
+  const contactsPromise = useRef<Promise<ContactsResult> | null>(null);
 
   const dialPolice = async () => {
     const opened = await openUrl(policeDialUrl());
@@ -61,51 +70,23 @@ export default function SosScreen() {
     if (mounted.current) setPhase("help");
   };
 
+  // D44: the screen opens on "Send SOS?". Contacts and an early location fix load meanwhile.
   useEffect(() => {
     mounted.current = true;
-    const fix = takeFixForSos();
-    fixRef.current = fix;
-
-    (async () => {
-      let saved: SosContact[] = [];
-      let state: ContactsState = "loaded";
-      try {
-        saved = await loadSosContacts();
-        if (saved.length === 0) state = "none";
-      } catch {
-        state = "error";
-      }
+    beginEarlyFix();
+    const pendingContacts = readContacts();
+    contactsPromise.current = pendingContacts;
+    pendingContacts.then(({ saved, state }) => {
       if (!mounted.current) return;
       setContacts(saved);
       setContactsState(state);
-
-      if (state !== "loaded") {
-        // No one to message: go straight to the dialer and help screen.
-        fix.cancel();
-        await dialPolice();
-        if (mounted.current) setPhase("help");
-        return;
-      }
-
-      const result = await fix.promise;
-      if (!mounted.current) return;
-      if (result.status === "ok") {
-        const text = buildSosMessage(result.coords);
-        setMessage(text);
-        setLocationIncluded(true);
-        await sendThenDial(saved, text);
-      } else {
-        setPhase("locationFailed");
-      }
-    })();
-
+    });
     return () => {
       mounted.current = false;
-      fix.cancel();
+      discardEarlyFix();
+      fixRef.current?.cancel();
       fixRef.current = null;
     };
-    // Runs once per SOS screen.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const guarded = (action: () => Promise<void>) => async () => {
@@ -119,7 +100,35 @@ export default function SosScreen() {
     }
   };
 
+  const confirmSos = guarded(async () => {
+    setPhase("starting");
+    const fix = takeFixForSos();
+    fixRef.current = fix;
+    const { saved, state } = await (contactsPromise.current ?? readContacts());
+    if (!mounted.current) return;
+
+    if (state !== "loaded") {
+      // No one to message: go straight to the dialer and help screen.
+      fix.cancel();
+      await dialPolice();
+      if (mounted.current) setPhase("help");
+      return;
+    }
+
+    const result = await fix.promise;
+    if (!mounted.current) return;
+    if (result.status === "ok") {
+      const text = buildSosMessage(result.coords);
+      setMessage(text);
+      setLocationIncluded(true);
+      await sendThenDial(saved, text);
+    } else {
+      setPhase("locationFailed");
+    }
+  });
+
   const close = () => {
+    discardEarlyFix();
     fixRef.current?.cancel();
     if (router.canGoBack()) router.back();
     else router.replace("/");
@@ -157,6 +166,34 @@ export default function SosScreen() {
       if (!url || !(await openUrl(url))) setActionError("We couldn’t open WhatsApp.");
     });
 
+  if (phase === "confirm") {
+    const noContacts = contactsState === "none" || contactsState === "error";
+    return (
+      <ScreenShell showSos={false}>
+        <Text style={[styles.eyebrow, { color: colors.danger }]}>SOS</Text>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
+          Send SOS?
+        </Text>
+        <Text style={[styles.confirmText, { color: colors.text }]}>
+          {noContacts
+            ? `You have no emergency contacts saved. Your phone will open ${POLICE_NUMBER}.`
+            : `Your emergency contacts will get a message with your location. Then your phone will open ${POLICE_NUMBER}.`}
+        </Text>
+        <View style={styles.confirmActions}>
+          <Pressable
+            accessibilityRole="button"
+            disabled={contactsState === "loading"}
+            onPress={confirmSos}
+            style={[styles.sendButton, { backgroundColor: colors.danger, borderColor: colors.danger }]}
+          >
+            <Text style={styles.sendLabel}>Send SOS</Text>
+          </Pressable>
+          <ActionButton fullWidth label="Cancel" onPress={close} variant="secondary" />
+        </View>
+      </ScreenShell>
+    );
+  }
+
   if (phase !== "help") {
     return (
       <ScreenShell showSos={false}>
@@ -182,9 +219,11 @@ export default function SosScreen() {
             <Text style={[styles.small, { color: colors.muted }]}>{MAPS_DISCLOSURE}</Text>
           </View>
         )}
-        <View style={styles.gap}>
-          <ActionButton fullWidth label="Cancel SOS" onPress={close} variant="secondary" />
-        </View>
+        {phase !== "messaging" && (
+          <View style={styles.gap}>
+            <ActionButton fullWidth label="Cancel SOS" onPress={close} variant="secondary" />
+          </View>
+        )}
       </ScreenShell>
     );
   }
@@ -387,5 +426,25 @@ const styles = StyleSheet.create({
   },
   gap: {
     marginTop: 16,
+  },
+  confirmText: {
+    fontSize: 16,
+    lineHeight: 23,
+    marginBottom: 22,
+  },
+  confirmActions: {
+    gap: 12,
+  },
+  sendButton: {
+    alignItems: "center",
+    borderRadius: 16,
+    borderWidth: 1,
+    justifyContent: "center",
+    minHeight: 72,
+  },
+  sendLabel: {
+    color: "#FFFFFF",
+    fontSize: 20,
+    fontWeight: "800",
   },
 });

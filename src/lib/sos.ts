@@ -3,7 +3,6 @@
 
 export const MAX_SOS_CONTACTS = 5; // D26
 export const POLICE_NUMBER = "991"; // D38
-export const SOS_HOLD_MS = 2000; // D27
 
 // D35 / D13 message text.
 export const SOS_MESSAGE_NO_LOCATION = "I need help. Please contact me.";

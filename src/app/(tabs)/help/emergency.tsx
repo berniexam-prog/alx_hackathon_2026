@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
-import { SosHoldButton } from "@/components/SosHoldButton";
+import { SosButton } from "@/components/SosButton";
 import { useApp } from "@/components/AppProvider";
 import { POLICE_NEAR_YOU_URL, POLICE_NUMBER, policeDialUrl } from "@/lib/sos";
 
@@ -25,10 +25,10 @@ export default function EmergencyInfoScreen() {
       <Text style={[styles.eyebrow, { color: colors.accent }]}>Help / Emergency</Text>
       <Text style={[styles.title, { color: colors.text }]}>Immediate help</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
-        Hold the button to alert your emergency contacts, or call the police.
+        Tap the button to alert your emergency contacts, or call the police.
       </Text>
       <View style={styles.stack}>
-        <SosHoldButton label="Get help now" />
+        <SosButton label="Get help now" />
         <ActionButton
           fullWidth
           label={`Call police (${POLICE_NUMBER})`}

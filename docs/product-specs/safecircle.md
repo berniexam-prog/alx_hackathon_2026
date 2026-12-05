@@ -53,8 +53,8 @@ The approved mockup uses three primary destinations because Anonymous Community 
 **Setup.** In SOS setup the user saves up to 5 emergency contacts (name + phone number), typed or chosen with the phone's contact picker. They stay on the device only (**D26**). Location permission is requested here (**D28**). A guided page explains how to turn on the phone's own Emergency SOS (**D36**).
 
 **Triggering SOS.**
-1. In the app: press and hold the global SOS button for 2 seconds. From the home screen: tap the neutral-looking SafeCircle widget (Android for the demo; iOS once an Apple developer account exists, **D41**), which opens a 5-second countdown with a large **Cancel** button (**D27**, **D33**).
-2. While the hold or countdown runs, SafeCircle takes one fresh location fix (**D28**, **D11**).
+1. In the app: tap the global SOS button, then **Send SOS** on the "Send SOS?" confirmation (**D44**). From the home screen: tap the neutral-looking SafeCircle widget (Android for the demo; iOS once an Apple developer account exists, **D41**), which opens a 5-second countdown with a large **Cancel** button (**D27**, **D33**).
+2. While the confirmation or countdown is showing, SafeCircle takes one fresh location fix (**D28**, **D11**).
 3. SafeCircle opens the SMS composer addressed to all saved contacts with **"I need help. My current location: [Google Maps link]"**; the user taps Send (**D29**, **D35**). In the Android demo build, the SMS is sent directly (**D30**). If location fails, the D15 notice appears and the no-location message **"I need help. Please contact me."** is used (**D14**, **D15**).
 4. SafeCircle then opens the phone dialer with the national police number **991** filled in; the user presses Call (**D31**, **D38**).
 5. A help screen offers **Police near you** (Google Maps search for police near her), **Call police (991)**, **Send on WhatsApp** per contact, and **I'm safe now**, which prepares **"I'm safe now. Thank you."** for all saved contacts (**D32**, **D35**).
