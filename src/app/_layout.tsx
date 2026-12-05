@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppProvider, useApp } from "@/components/AppProvider";
 import { CheckInResponder } from "@/components/CheckInResponder";
-import { PrintStyles } from "@/components/PrintStyles";
+import { WebStyles } from "@/components/WebStyles";
 import { QuickExitOverlay } from "@/components/QuickExitOverlay";
 import { QUICK_EXIT_BACKGROUND } from "@/theme/tokens";
 
@@ -37,7 +37,7 @@ function RootNavigator() {
           <Stack.Screen name="going-out" />
         </Stack>
         <CheckInResponder />
-        <PrintStyles />
+        <WebStyles />
       </View>
       {isQuickExitVisible && <QuickExitOverlay onReturn={leaveQuickExit} />}
     </View>

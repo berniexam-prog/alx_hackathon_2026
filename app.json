@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "SafeCircle",
-    "slug": "safecircle",
+    "slug": "alx-womens-hackathon",
     "version": "1.0.0",
     "platforms": [
       "ios",
@@ -56,6 +56,12 @@
       "output": "single",
       "bundler": "metro",
       "favicon": "./assets/images/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cf5ead77-e79d-4a31-87c0-d2c9d4fc57ac"
+      }
+    },
+    "owner": "billubillalus-team"
   }
 }

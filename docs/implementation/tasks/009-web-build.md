@@ -1,6 +1,6 @@
 # 009 — Website build for the judges
 
-**Status:** BUILT and checked in desktop Chrome (2026-12-05). Hosting not yet chosen. Branch `feat/web`.
+**Status:** LIVE at https://alx-womens-hackathon.expo.app (EAS Hosting, project `billubillalus-team/alx-womens-hackathon`, 2026-12-05). Checked in desktop Chrome and at phone width; real phone and Safari pending. Branch `feat/web`.
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D53**, [technical decisions](../technical-decisions.md) **TD15**.
 
 ## Why
@@ -26,6 +26,13 @@ Export the existing Expo app as a website with the same screens, keeping the pri
 - Export built. Headless Chrome (puppeteer) at 1280×900 against the served `dist/`: Image Shield same/resized/4 % crop → match, unrelated → no match. Vault save → "Saved just now", still listed after reload. Routes `/`, `/protect`, `/help`, `/sos`, `/sos-contacts`, `/going-out`, `/help/emergency`, `/help/counselors`, `/protect/report`, `/protect/consent-shield`, `/sos-guide` render; no console or page errors.
 - tsc, lint, expo-doctor (20/20) and unit tests (phash 8, sos 14, evidence 7, report-helper 2) pass.
 - **Not yet checked:** a phone browser (sms:/tel: handoff, geolocation prompt over HTTPS), Safari, AI chat from the site (needs CORS on the teammate's server), printing.
+
+## Hosting and print (2026-12-05)
+
+- EAS Hosting, approved by Hamza. `app.json` now has the EAS `projectId`, `owner: billubillalus-team`, and `slug: alx-womens-hackathon` (renamed from `safecircle` to match the Expo project; not user-visible). Deploy: `npx expo export -p web` then `npx eas-cli deploy --prod`.
+- Live site checked with the same browser test: Image Shield match results and Vault save/reload as above, all routes load, no errors; opening deep links directly works.
+- `WebStyles` (web only): print styles (full-height pages, colours kept), and on screens narrower than 640 px the tab bar moves to the bottom so it no longer covers the header.
+- A 14-page PDF of every screen with the live link on the cover was generated for printing (kept outside the repo).
 
 ## Notes
 
