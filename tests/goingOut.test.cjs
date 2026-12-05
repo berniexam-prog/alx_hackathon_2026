@@ -11,7 +11,7 @@ test("builds the exact D35 Going out message", () => {
   );
   assert.equal(
     g.buildGoingOutMessage("Taxi home", null, at(9, 5)),
-    "I'm heading to Taxi home. I'll check in by 09:05.",
+    "I'm heading to Taxi home. My location isn't available. I'll check in by 09:05.",
   );
 });
 

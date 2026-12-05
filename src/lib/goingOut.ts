@@ -22,13 +22,13 @@ export function formatCheckInTime(date: Date): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-/** D35. Without location (D15 fallback) the location sentence is left out. */
+/** D35; without location (D15 fallback) the D43 wording says the location isn't available. */
 export function buildGoingOutMessage(note: string, coords: Coordinates | null, checkInAt: Date): string {
   const time = formatCheckInTime(checkInAt);
   const place = note.trim();
   return coords
     ? `I'm heading to ${place}. My location: ${googleMapsUrl(coords)}. I'll check in by ${time}.`
-    : `I'm heading to ${place}. I'll check in by ${time}.`;
+    : `I'm heading to ${place}. My location isn't available. I'll check in by ${time}.`;
 }
 
 /** D39: neutral by default; the direct wording only when she chooses it. */

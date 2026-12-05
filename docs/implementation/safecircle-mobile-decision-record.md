@@ -57,6 +57,7 @@ Hamza replanned SOS on 2026-12-05; the team agreed and Hamza locked D26–D41 th
 |D40|The new SOS, Going out and Emergency SOS guide screens are built with the existing design system and approved by Hamza from simulator/device screenshots, instead of extending the clickable mockup first.|2026-12-05|LOCKED|
 |D41|No Apple developer account exists yet. The Android widget is built for the demo; the iOS widget waits until an account exists (its code may be prepared, but it can't be signed or tested on an iPhone). Amends D33.|2026-12-05|LOCKED|
 |D42|The contact picker is iPhone-only (the system picker shares just the chosen contact, no permission). On Android the user types name and number; the Android app requests no contacts permission, because Expo's Android picker needs full address-book access. Amends D26.|2026-12-05|LOCKED|
+|D43|If Going out can't get her location, the message is "I'm heading to [note]. My location isn't available. I'll check in by [time]." Chosen by Hamza; completes D35.|2026-12-05|LOCKED|
 
 ## Deferred to later phases
 
