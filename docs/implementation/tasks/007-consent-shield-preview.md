@@ -1,6 +1,6 @@
 # 007 — Consent Shield concept preview
 
-**Status:** BUILT, awaiting on-device check (2026-12-05) — screens and copy approved. Branch `feat/consent-preview` (based on `feat/image-shield`).
+**Status:** BUILT; passed on Android (2026-12-05), iOS not yet checked — screens and copy approved. Branch `feat/consent-preview` (based on `feat/image-shield`).
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D42**, [task 003](./003-image-shield.md), [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen is not in it).
 
 ## Why
@@ -81,9 +81,9 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 
 ## Acceptance criteria
 
-- [ ] Hamza approves screens and copy (this doc).
-- [ ] Built per the approved copy; types, lint and iOS/Android bundle pass.
-- [ ] Hamza checks it on a phone.
+- [x] Hamza approves screens and copy (this doc).
+- [x] Built per the approved copy; types, lint and iOS/Android bundle pass.
+- [x] Hamza checked it on an Android phone (2026-12-05): all passed. iOS still to check.
 
 ## Found while building (resolved with the owner)
 
@@ -97,7 +97,9 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 - No camera, network, storage or logging calls in the component (scanned). State resets when the screen loses focus.
 - Copy matches this doc; straight apostrophes became typographic (’) to satisfy lint.
 
-**Not yet verified:** on a phone (step order, all three permission paths, Approve/Decline, Start over, leaving resets, small screen, dark mode, screen reader).
+**On-device (2026-12-05, Hamza, Android, Expo Go):** all passed: every permission, Approve/Decline, Start over, leaving resets, dark mode, banner visible without scrolling.
+
+**Not yet verified:** iOS; screen reader.
 
 ## Completion brief
 
