@@ -48,7 +48,29 @@ The approved mockup uses three primary destinations because Anonymous Community 
 
 **States:** initial content; loading only if any content is fetched; empty/error behavior depends on the final content source. No account or sign-in flow is specified.
 
-### SOS
+### SOS — proposed replan (2026-12-05, pending team agreement)
+
+> This replaces the SOS flow below once the team agrees to **D26–D37** in the decision record. Until then, the flow below remains the approved one.
+
+**Setup.** In SOS setup the user saves up to 5 emergency contacts (name + phone number), typed or chosen with the phone's contact picker. They stay on the device only (**D26**). Location permission is requested here (**D28**). A guided page explains how to turn on the phone's own Emergency SOS (**D36**).
+
+**Triggering SOS.**
+1. In the app: press and hold the global SOS button for 2 seconds. From the home screen: tap the neutral-looking SafeCircle widget, which opens a 5-second countdown with a large **Cancel** button (**D27**, **D33**).
+2. While the hold or countdown runs, SafeCircle takes one fresh location fix (**D28**, **D11**).
+3. SafeCircle opens the SMS composer addressed to all saved contacts with **"I need help. My current location: [Google Maps link]"**; the user taps Send (**D29**, **D35**). In the Android demo build, the SMS is sent directly (**D30**). If location fails, the D15 notice appears and the no-location message **"I need help. Please contact me."** is used (**D14**, **D15**).
+4. SafeCircle then opens the phone dialer with the national police number filled in; the user presses Call (**D31**). This step is skipped until the number is confirmed.
+5. A help screen offers **Police near you** (Google Maps search for police near her), **Call police**, **Send on WhatsApp** per contact, and **I'm safe now**, which prepares **"I'm safe now. Thank you."** for all saved contacts (**D32**, **D35**).
+
+SafeCircle never places a call itself, never alerts or calls police stations automatically (**D37**), and never claims a message was delivered. With no saved contacts, SOS goes straight to step 4/5 and offers setup.
+
+### Going out — proposed (2026-12-05, pending team agreement)
+
+1. Before a risky trip or a late journey, the user opens **Going out**, picks contacts, writes a short destination note, and sets a check-in time.
+2. SafeCircle takes one location fix and prepares **"I'm heading to [note]. My location: [Google Maps link]. I'll check in by [time]."** for those contacts; she sends it (**D34**, **D35**).
+3. At the check-in time a local notification asks whether she is safe. **I'm safe** prepares the all-clear message; **Get help** opens SOS. If she doesn't respond, she is reminded again; nobody is alerted automatically.
+4. A button opens WhatsApp so she can start its live location sharing herself.
+
+### SOS (approved 2026-12-04; superseded once D26–D37 are agreed)
 
 1. The user opens the SOS dialog from any destination.
 2. The user types the trusted contact's phone number for this SOS. SafeCircle does not request contacts access or save the number (**D8**, **D9**).
@@ -138,7 +160,8 @@ Use the platform system font, support light and dark appearance, preserve clear 
 - Expo Web / browser as a supported product platform.
 - Tracking people by phone number or surveillance of third parties.
 - Real social-platform upload blocking or moderation integration.
-- Silent SMS sending or silent emergency calls.
+- Silent SMS sending or silent emergency calls. _Proposed exception (D30, pending team agreement): direct SOS SMS in the Android demo build only._
+- Automatically alerting or calling police stations (**D37**, proposed).
 - AI companion design / implementation in this plan; teammates own that work.
 - Anonymous Community in the initial mobile demo (**D19**).
 - Message Shield and Awareness / Learn modules for this build.

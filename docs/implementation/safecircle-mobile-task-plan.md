@@ -9,7 +9,7 @@
 |Order|Task|Depends on|Gate|
 |---|---|---|---|
 |001|[App shell and Quick exit](./tasks/001-app-shell-quick-exit.md)|None|Permanent project rules and scaffold configuration reconciled to the approved Expo plan.|
-|002|[SOS and emergency handoff](./tasks/002-sos-emergency-handoff.md)|001|Verified, owner/team-approved Ethiopia emergency information before showing or dialing a number.|
+|002|[SOS, Going out and home-screen widget](./tasks/002-sos-emergency-handoff.md)|001|Replanned 2026-12-05: team agreement on proposed D26–D37 before building; confirmed police number before dialing it.|
 |003|[Image Shield](./tasks/003-image-shield.md)|001|Native pixel-decoder spike and fixtures must prove the required match behavior without false-blocking the unrelated image.|
 |004|[Evidence Vault](./tasks/004-evidence-vault.md)|001|Verify backup-exclusion options on iOS/Android and disclose any limitation before storage ships.|
 |005|[Report Helper and support directory](./tasks/005-report-helper-support-directory.md)|001|Use fictional counselor data; verified hotline details are separately gated by 002 readiness.|

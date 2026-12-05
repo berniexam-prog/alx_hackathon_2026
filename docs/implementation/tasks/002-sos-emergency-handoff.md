@@ -1,36 +1,71 @@
-# 002 — SOS and emergency handoff
+# 002 — SOS, Going out and home-screen widget
 
-**Status:** PLANNED — owner reports team approval; blocked until exact Ethiopia emergency information and its source are available.  
-**Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html).  
-**Sources:** [product spec](../../product-specs/safecircle.md), [technical design](../safecircle-mobile-technical-design.md), [decision record](../safecircle-mobile-decision-record.md).
+**Status:** REPLANNED (2026-12-05) — waiting for team agreement on proposed decisions D26–D37. Branch `feat/sos` (based on `feat/report-helper-support`). No code yet.
+**Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html) — it shows the old SOS dialog only; the new screens need a design check (see open points).
+**Sources:** [product spec](../../product-specs/safecircle.md) §SOS — proposed replan and §Going out, [decision record](../safecircle-mobile-decision-record.md) D11, D13–D15, D24, D26–D37, [technical design](../safecircle-mobile-technical-design.md).
 
-## Goal and scope
+> **Self-contained:** a fresh session must be able to build this task from this file and the sources above, with no chat history.
 
-Build the global SOS flow: transient contact number, explicit SMS/WhatsApp choice, opt-in one-time location, editable OS composer handoff, and emergency dialer shortcut.
+## Why
 
-**Locked decisions:** D4, D8–D15, D24. Use the approved D13 templates; disclose that Google receives coordinates when an opted-in Maps link is opened.
+Hamza replanned SOS on 2026-12-05. When she presses SOS, her location goes to her saved emergency contacts and she can reach police quickly. Before a risky trip she can tell her contacts where she's going and check in. Approach chosen: **device-only** (no server), using the phone's SMS composer and dialer, the OS's own Emergency SOS, and WhatsApp live location. An Android demo build sends the SOS SMS directly for a one-tap demo.
 
-**Do not change:** no contacts permission, saved phone number, background tracking, stale location fallback, silent sending/calling, or automatic channel switching.
+## What was ruled out, and why
 
-**Expected files:** global SOS component/route, `src/lib/sos.ts`, location/link integrations, emergency resource data, and focused tests.
+- **Automatic SMS on iOS:** iOS never lets an app send SMS without the user tapping Send.
+- **Automatically alerting or calling the nearest police station (D37):** no alert system exists for Ethiopian police; station numbers from Google Maps are unverified and often landlines; Android blocks apps from directly calling emergency numbers; a silent call carries no information.
+- **Server-based one-tap SMS, live tracking, Telegram bot, Firebase:** need a server or remote database, which the project rules don't allow. These are roadmap/pitch material.
+
+## Slices (build and ship in this order)
+
+|Slice|Scope|Decisions|
+|---|---|---|
+|A — Core SOS|Contact setup (up to 5, on device), 2 s hold trigger, fresh location, SMS composer to all contacts, D15 fallback, help screen (Police near you, WhatsApp per contact, I'm safe now), dialer step once number is confirmed.|D26, D27 (in-app), D28, D29, D31, D32, D35, D37|
+|B — Going out|Contacts + note + check-in time, location message, local check-in notifications, I'm safe / Get help, WhatsApp live-location button.|D34, D35|
+|C — Emergency SOS setup guide|Static guided page for iPhone and Android Emergency SOS.|D36|
+|D — Android direct SMS (demo build)|Direct SMS sending in a separate Android demo build profile only.|D30|
+|E — Widgets|Neutral-looking widget on Android, then iOS, opening the 5 s countdown via deep link.|D27 (widget), D33|
+
+## Likely mechanism (record final choices in `technical-decisions.md`)
+
+- `expo-sms` (composer with multiple recipients), `expo-location` (one foreground fix), `expo-contacts` single-contact picker, `expo-notifications` (local, scheduled), `expo-linking` (dialer `tel:`, Google Maps search URL, WhatsApp `wa.me`).
+- Contacts stored as a small versioned JSON record in namespaced `safecircle` app-private storage.
+- Widgets: a config-plugin library such as `react-native-android-widget` and an iOS widget target (e.g. `@bacons/apple-targets`). Deep link `safecircle://sos?from=widget`.
+- Android direct SMS needs a native module and the `SEND_SMS` permission: **native modules beyond SDK-matched Expo modules need Hamza's approval**, and the permission must be absent from store builds.
 
 ## Authority gates
 
-- Owner reports team approval, but the exact number, label, and authoritative source are not available in this session. Record them before any number is shown or dialed.
-- Keep the number, message, and location transient; never log them.
-- Request foreground location only after the user opts in; do not store or reuse the snapshot.
-- Do not claim delivery, a connected call, or a successful handoff beyond what the OS reports.
+- **Do not build until the team agrees to D26–D37** and `CLAUDE.md` §6 is updated to allow saved SOS contacts.
+- Do not show or dial a police number until the team confirms 991 vs 911 with a source; record it in the decision record.
+- iOS widget: Apple signing / team settings change only with a go-ahead (`CLAUDE.md` §10).
+- Never log contacts, numbers, messages or coordinates. Location is a one-time fix, never stored or reused.
+- Never claim a message was delivered or a call connected beyond what the OS reports.
+- Pushing the branch is allowed; opening a PR needs Hamza's go-ahead; merging needs an explicit go-ahead.
 
-## Acceptance criteria and tests
+## Acceptance criteria
 
-- Each SOS starts with location off and no channel selected; the user explicitly chooses a channel.
-- The user enters a contact number each time; it is not saved and contacts access is not requested.
-- Location permission is requested only after opt-in; show a fresh preview and Google Maps disclosure before handoff.
-- Denied/unavailable/timed-out location shows the exact D15 message and continues without location; stale coordinates are never used.
-- SMS/WhatsApp and dialer open only after explicit user action; unavailable apps produce an error and never silently switch.
-- On physical iOS and Android, verify permission denial, timeout, cancellation, composer editing, Android unknown SMS status, and that no stale contact/location remains.
+- Up to 5 contacts can be added (typed or picked), edited and deleted; they persist across restart and are never sent anywhere except in the user's own messages. A 6th is refused clearly.
+- In-app SOS needs a 2-second hold; a short tap does nothing harmful and explains "Hold to send SOS". The widget opens a 5-second countdown; Cancel stops everything.
+- Each SOS uses a fresh fix; on denial/unavailable/timeout the exact D15 text appears and the no-location message is used. No stale location, ever.
+- The SMS composer opens addressed to all saved contacts with the exact D35 text; on Android demo builds it is sent directly and the app says "sent from your phone", not "delivered".
+- After SMS, the dialer opens with the confirmed police number (skipped while unconfirmed). The help screen shows all D32 actions; "Police near you" opens Google Maps.
+- With no saved contacts, SOS still reaches the help screen and offers setup.
+- Going out sends the exact D35 message, schedules the check-in notification, handles I'm safe / Get help, re-reminds on no answer, and never alerts anyone automatically. Cancelling a trip cancels its notifications.
+- Widgets look neutral (no "SOS", no red) in light and dark home screens and open the countdown.
+- Light/dark mode, small phones, loading and error states (no SMS app, no WhatsApp, permission denied) match the design system.
 
-## Dependencies and open points
+## How to verify (physical iOS and Android)
 
-- Depends on task 001 and team-approved emergency/hotline details.
-- Test each handoff on real iOS and Android devices; browser prototype results are not sufficient.
+- Permission denied / granted later, location timeout (airplane mode indoors), composer cancel, WhatsApp missing, dialer cancel (no "call made" claim).
+- App killed: widget → countdown → SMS works from a cold start.
+- Check-in notification fires with the app closed and the phone locked; content on the lock screen is acceptable to the team.
+- Search logs and crash output for numbers, names, messages and coordinates: none.
+- `npx expo-doctor`, `npx expo lint`, `npx tsc --noEmit`, native builds for both platforms.
+
+## Open points
+
+1. Team agreement on D26–D37 (and the `CLAUDE.md` §6 change).
+2. National police number: 991 vs 911, plus its source.
+3. Screen design for setup, hold button, countdown, help screen and Going out: extend the mockup or approve from screenshots.
+4. Lock-screen notification wording for the check-in: "Are you safe?" reveals the purpose; a neutral wording may be safer.
+5. Who owns the Apple developer account for the iOS widget's signing.
