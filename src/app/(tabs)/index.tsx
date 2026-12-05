@@ -12,7 +12,7 @@ const tools = [
   {
     title: "Evidence Vault",
     description: "Keep screenshots in one place",
-    route: null,
+    route: "/protect/evidence",
   },
   {
     title: "Report Helper",

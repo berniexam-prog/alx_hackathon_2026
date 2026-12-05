@@ -1,6 +1,6 @@
 # 004 — Evidence Vault
 
-**Status:** PLANNED, ready to build (2026-12-05) — all four owner questions answered by Hamza; team approval of the backup approach and the new copy is pending — branch `feat/evidence-vault` (worktree `alx_hackathon_2026-vault`), based on `feat/image-shield` because that branch has the `protect/` route folder and `expo-file-system`, `expo-image-picker` and `expo-image` already installed. Code may start; ship waits for team approval of the items marked pending below.
+**Status:** BUILT, awaiting on-device check (2026-12-05) — automated checks pass; team approval of the backup approach and the new copy is pending — branch `feat/evidence-vault` (worktree `alx_hackathon_2026-vault`), based on `feat/image-shield` because that branch has the `protect/` route folder and `expo-file-system`, `expo-image-picker` and `expo-image` already installed. Code may start; ship waits for team approval of the items marked pending below.
 **Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (`evidenceScreen()` and the `evidence-review` modal).
 **Sources:** [product spec](../../product-specs/safecircle.md) §Evidence Vault and §Shared states, [technical design](../safecircle-mobile-technical-design.md) §Evidence Vault, [decision record](../safecircle-mobile-decision-record.md) D16–D18, [technical decisions](../technical-decisions.md) TD3.
 
@@ -34,7 +34,7 @@ Users need one place on their phone to keep screenshots of abuse, with the date 
    - Folder `Paths.document/safecircle-evidence/`; index `safecircle-evidence/index.v1.json` = `{ version: 1, items: EvidenceItem[] }`.
    - `EvidenceItem = { id, fileName, capturedAt, sourceLink? }`. `id` is random; `fileName` is `<id>.<ext>` and never the picked file's name. `capturedAt` is the time the item was added (ISO).
    - `addEvidence(pickedUri, sourceLink?)`: copy the picked file into the folder first, then write the index. If the index write fails, delete only the new file and throw.
-   - `deleteEvidence(id)`, `clearVault()`: remove the index record, then the file(s). Only called after the user confirms.
+   - `deleteEvidence(id)`: delete the image file first, then the index record (see "Found while building"). `clearVault()`: refuse if the index is unreadable, otherwise delete the whole evidence folder. Only called after the user confirms.
    - `loadVault()`: unknown `version` or unreadable JSON → throw (screen shows an error; nothing is overwritten or deleted). A record whose file is missing is returned as `unavailable`, not dropped. Files with no record are left alone.
    - All index writes go through one promise queue (serialized). Write the index to a temporary file, then move it over the old one, so an interrupted write cannot leave half a file.
    - No `console`, analytics or network. Links and file names are never logged.
@@ -71,12 +71,31 @@ Users need one place on their phone to keep screenshots of abuse, with the date 
 - [ ] Storage, copy, read, write and recovery failures show an error, never a fake success; unreadable index never causes deletion.
 - [ ] Backup behaviour matches the decision on Question 1, and any limit is disclosed with the approved copy.
 - [ ] No upload, logging or analytics of evidence or links.
-- [ ] Types, lint, unit tests and iOS/Android bundle export pass.
+- [x] Types, lint, unit tests and iOS/Android bundle export pass.
 - [ ] Hamza checks the flow on physical iOS and Android devices.
+
+## Found while building
+
+|What was found|Decision|Date|
+|---|---|---|
+|**Delete order.** The plan said "record, then file". If the file delete then failed, a screenshot the user "deleted" would stay on the phone, invisible. The build deletes the file first; if the index update then fails, the item shows as "Unavailable" and can be deleted again.|Technical choice for privacy; no user-visible change beyond the existing "Unavailable" state.|2026-12-05|
+|**Clear vault** deletes the whole evidence folder, so stray files from interrupted saves are removed too, matching "Clear all evidence from this device".|Technical choice.|2026-12-05|
+|**Review is a screen, not a pop-up.** A native pop-up (modal) draws above the Quick exit button, so Quick exit would not work while reviewing. Review is a separate route (`protect/evidence-review`) with the normal header.|Required by the Quick exit rule (CLAUDE.md §5).|2026-12-05|
+|**New wording not covered by the mockup or Questions 1–4:** "We could not open your vault. Nothing has been deleted." + "Try again" (unreadable index); "We could not delete this item. Try again."; "We could not clear the vault. Try again."; review screen "Link" label and "Back to vault" button; placeholder "tiktok.com/…" in the link field.|Pending — confirm with Hamza/team along with the other new copy.|2026-12-05|
+|**Shared button:** added a `danger` variant to `ActionButton` for "Delete item" / "Clear vault" (mockup uses the SOS colour there).|Technical choice.|2026-12-05|
+|**Bug caught in self-review:** `File.move` is async in expo-file-system ~58; the first draft did not await it, so a failed index write could have been reported as saved. Fixed before commit.|—|2026-12-05|
 
 ## Verification
 
-_Not started._
+**Automated (2026-12-05):**
+- `npm run test:evidence` — 7/7 pass: index round-trip; unreadable / unknown-version / malformed / duplicate / path-like / bad-link records rejected; add/remove without mutation; newest-first sort; 2,000 unique ids that form valid file names; safe extensions; link normalisation (bare domains get `https://`; `javascript:`, `mailto:`, `ftp:`, `localhost`, credentials, spaces and >2,048 chars rejected).
+- `npx tsc --noEmit` passes; `npx expo lint` passes.
+- `npx expo export --platform android --platform ios` bundles both to Hermes bytecode.
+- `npx expo config --type introspect`: generated Android manifest has `android:allowBackup="false"`.
+- No `console`, `fetch` or other network call in the Evidence Vault files.
+- `npx expo-doctor` not run (needs network, as with task 003).
+
+**Not yet verified (needs Hamza's phones):** everything under Tests → Device; the light/dark and small-phone look; keyboard covering the link field on small phones; iOS HEIC screenshots displaying in review; Android `allowBackup` behaviour in a dev/EAS build (Expo Go ignores it).
 
 ## Completion brief (given to the owner)
 
