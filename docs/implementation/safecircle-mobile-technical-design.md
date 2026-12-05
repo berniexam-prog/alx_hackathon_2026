@@ -20,7 +20,7 @@
 
 - **Navigation:** Expo Router root Stack with native tabs for Home, Protect, and Help. Community is not in the initial demo (D19). Keep SOS and Quick exit accessible globally.
 - **Quick exit:** a root-level full-screen neutral overlay, not a pushed route, so the active screen is covered without relying on back-stack behavior. A long-press returns; no content is deleted (D5–D7). Provide an accessible screen-reader label while keeping the visual screen blank. It is not a lock and cannot guarantee that the app is hidden from the OS app switcher.
-- **SOS:** one transient form state: manually entered phone number, explicit channel choice, and optional per-incident location. Use foreground permission only and one current-location request; no background tasks. Handoff to the SMS composer, WhatsApp, or phone dialer is user initiated.
+- **SOS (replanned 2026-12-05, D26–D41):** saved contacts (up to 5) in app-private storage; tap + confirmation (D44) or widget countdown; one fresh foreground location fix; SMS composer to all contacts (direct SMS only in the Android demo build); then the 991 dialer; help screen; Going out with local notifications. No background location tasks.
 - **Map link:** use a Google Maps URL for an opted-in location preview/message (D24). Tell users that Google receives coordinates when the link is opened.
 - **Image Shield:** system image picker → device-local downsample/normalization → in-memory perceptual hash → local comparison. Retain only the reference hash, never the source image. Keep partner-upload simulation entirely local.
 - **Evidence Vault:** copy the selected screenshot into app-private storage; persist a small, namespaced metadata index locally. Do not upload screenshots. Delete files only on explicit item deletion or clear-vault action (D16–D18).
@@ -67,19 +67,19 @@ No accounts or server-side user records are introduced.
 
 ### SOS and Report Helper
 
-- SOS phone number, selected channel, location snapshot, and message exist only for the active flow. Clear transient values on cancellation, completion, or leaving the flow.
+- Saved SOS contacts persist on the device until the user edits or deletes them (D26). The location fix and prepared message exist only for the active flow. Clear transient values on cancellation, completion, or leaving the flow.
 - Report Helper link and reason exist only while its screen is open (D23). Clipboard contents are controlled by the OS after an explicit Copy action.
 
 ## 5. Contracts and error behavior
 
 ### SOS
 
-- **Inputs:** transient phone number, chosen channel (`sms` or `whatsapp`), and optional location opt-in.
-- **Location:** when opted in, request foreground permission and fetch a fresh one-time location. If denied/unavailable/timed out, show the exact D15 notice and continue with the no-location message (D14–D15). Never fall back to a cached/last-known position.
-- **Message:** use the exact D13 templates, allow review/editing in the OS composer, and do not send automatically.
+- **Inputs:** saved contacts (D26); trigger source (in-app confirmation, D44, or widget deep link, D27).
+- **Location:** always requested (D28); request foreground permission and fetch a fresh one-time location. If denied/unavailable/timed out, show the exact D15 notice and continue with the no-location message (D14–D15). Never fall back to a cached/last-known position.
+- **Message:** use the exact D35 templates, allow review/editing in the OS composer; only the Android demo build sends directly (D30).
 - **Map URL:** construct a Google Maps URL from the fresh coordinates. The preview should make the D24 provider disclosure visible before the user opens a messaging app.
-- **Handoff:** `expo-sms` for SMS; `expo-linking` for WhatsApp and `tel:`. Report only the handoff/cancel/unavailable state the platform exposes. If a selected app is unavailable, explain this and let the user choose another channel explicitly.
-- **Emergency call:** open the dialer with an owner/team-approved Ethiopia number. Do not claim that a call was placed or answered.
+- **Handoff:** `expo-sms` for SMS to all saved contacts; `expo-linking` for WhatsApp (per contact) and `tel:`. Report only the handoff/cancel/unavailable state the platform exposes. If a selected app is unavailable, explain this and let the user choose another channel explicitly.
+- **Emergency call:** after the SMS step, open the dialer with 991 (D31, D38). Do not claim that a call was placed or answered.
 
 ### Report Helper
 
@@ -133,8 +133,8 @@ Finalize exact route/component grouping after the mockup is approved. Keep non-r
 | Area | Required verification |
 |---|---|
 | Image Shield | Same image blocks; resized and lightly cropped versions block; unrelated image is allowed; unsupported/corrupt image shows error; cancel does nothing; no image bytes or hashes appear in logs/network requests.|
-| SOS | On physical iOS and Android devices, verify number entry is not persisted, both channels are explicit, message is editable, location is opt-in/off by default, one-time permission and preview work, denied/unavailable/timeout uses exact D15 text, and no stale location is shared. Confirm Android's SMS status is not shown as delivered.|
-| Emergency dial | Verify only the team-approved Ethiopia number opens the dialer; cancel/back does not imply a call occurred.|
+| SOS | On physical iOS and Android devices, verify saved contacts persist and delete correctly, the SOS confirmation (D44) and widget countdown/cancel work, SMS addresses all contacts with the D35 text, one-time permission works, denied/unavailable/timeout uses exact D15 text, and no stale location is shared. Confirm Android's SMS status is not shown as delivered.|
+| Emergency dial | Verify only 991 (D38) opens the dialer; cancel/back does not imply a call occurred.|
 | Quick exit | Verify from every tab, plain content-free screen, long-press return, no hidden back route, screen-reader label, app-switcher limitation, and no data deletion.|
 | Evidence Vault | Add, persist across app restart, delete one, clear all, handle storage-full/copy/index failures, and test backup exclusion/disclosure on real iOS and Android builds.|
 | Report Helper | Exact TikTok template, placeholders, edit/review/copy, transient inputs cleared on exit, clipboard failure surfaced, and no network request.|
@@ -150,7 +150,7 @@ Second pass against the current `CLAUDE.md`, product definition of done, and the
 | Authorization and sessions | No account, identity, or app-session system is defined. OS permissions are requested only for the feature that needs them; do not add login or identity data.|
 | Platform and routing | Expo Router, iOS/Android only, native-first; generated native folders are not hand-edited. Task 001 has removed web output and set the native platform list.|
 | Image Shield privacy | Image bytes stay on device; no API, logs, analytics, crash payloads, or storage of the original in this feature. Only a local hash is retained. Decoder, memory bound, and fixtures must pass before acceptance.|
-| SOS privacy and disclosure | Contact number is entered per action and not persisted; location is optional, foreground-only, fresh, and not stored. D24 accepts a Google Maps link; disclose that Google receives coordinates when opened.|
+| SOS privacy and disclosure | Up to 5 contacts are saved on the device only and never uploaded or logged (D26); location is foreground-only, fresh, and not stored. D24 accepts a Google Maps link; disclose that Google receives coordinates when opened.|
 | Evidence retention and deletion | Local until explicit user deletion, no expiry, no PDF export. Use generated filenames, version the metadata index, and never silently discard unreadable metadata.|
 | Backup privacy | D17 requires exclusion where possible and disclosure otherwise. The per-file method is unverified; investigate/test a supported CNG configuration before claiming exclusion. This remains a pre-build gate.|
 | Persistence / database | No remote application database or account history. Use namespaced app-private file persistence. `CLAUDE.md` now reflects the approved mobile plan; Evidence Vault backup behavior remains gated on platform verification.|
@@ -171,7 +171,7 @@ Second pass against the current `CLAUDE.md`, product definition of done, and the
 - The pHash pixel decoder and threshold must be validated against same, resized, lightly cropped, and unrelated fixtures on both native platforms.
 - Expo FileSystem documentation reviewed does not establish per-file OS-backup exclusion; test the supported iOS/Android configuration and disclose any limitation before storage implementation.
 - Google receives coordinates when an opted-in SOS map link is opened; this is accepted by D24 and must be disclosed in the preview.
-- The owner reports team approval of Ethiopia emergency/hotline information, but the exact numbers, labels, and authoritative source are not available in this session; keep display/dial behavior blocked until recorded.
+- The police number 991 is recorded (D38). Other Ethiopia hotline numbers, labels and sources are not yet available; keep their display/dial behavior blocked until recorded.
 - Teammate AI handoff, crisis behavior validation, and feature task docs are required before the associated implementation.
 
 ## 11. Owner decision from technical design

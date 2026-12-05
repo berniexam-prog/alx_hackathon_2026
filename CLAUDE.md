@@ -46,7 +46,7 @@ AI provider credentials live only on the teammate-owned server and its environme
 
 ## 6. Persistence
 
-Device-local persistence only for local features. Use app-private files and namespaced `safecircle` storage; do not add a remote application database. Evidence remains until explicit deletion and must be excluded from OS/cloud backups where possible, with limitations disclosed (**D16**, **D17**). SOS contact details and Report Helper inputs are transient. Image Shield images remain on-device.
+Device-local persistence only for local features. Use app-private files and namespaced `safecircle` storage; do not add a remote application database. Evidence remains until explicit deletion and must be excluded from OS/cloud backups where possible, with limitations disclosed (**D16**, **D17**). Up to 5 SOS emergency contacts are saved on the device only (**D26**); SOS location fixes and Report Helper inputs are transient. Image Shield images remain on-device.
 
 ## 7. Tasks
 
@@ -58,7 +58,7 @@ Follow the design system in the spec and approved mobile mockup (colors, type, s
 
 ## 9. Testing and definition of done
 
-- **Test by hand, at minimum:** Image Shield with same, resized, lightly cropped, and unrelated images; SOS channel links and geolocation on real iOS and Android devices; AI crisis-language behavior with the teammate-owned fixtures.
+- **Test by hand, at minimum:** Image Shield with same, resized, lightly cropped, and unrelated images; SOS SMS/WhatsApp/dialer handoff, geolocation, widget and Going out notifications on real iOS and Android devices; AI crisis-language behavior with the teammate-owned fixtures.
 - **Run:** `npx expo-doctor`, `npx expo lint`, `npx tsc --noEmit`, and native build checks before shipping.
 - **Done means:** approved spec and mockup met, privacy rules kept, real-device checks passed, native checks pass, and the task doc is updated.
 
