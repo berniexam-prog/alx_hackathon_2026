@@ -80,5 +80,5 @@ All five planning questions were answered on 2026-12-05 (D26–D41). Remaining:
 |E — Widgets|Deferred to the roadmap by Hamza on 2026-12-05 (needs a native build; no EAS for now).|—|
 
 3. ~~Going out no-location wording~~: resolved by D43.
-4. Device checks for A–C on the OnePlus 12R over USB (Expo Go), then iPhone when available. **2026-12-05:** the app loads on the OnePlus 12R in Expo Go and the Home screen and "Send SOS?" confirmation render correctly. The full hand-test checklist (contacts, SMS, 991 dialer, help screen, Going out reminder, guide, Quick exit, dark mode) has **not** been run yet.
+4. Device checks for A–C on the OnePlus 12R over USB (Expo Go), then iPhone when available. **2026-12-05:** the app loads on the OnePlus 12R in Expo Go and the Home screen and "Send SOS?" confirmation render correctly. Later the same day Hamza ran the hand-test checklist (contacts, SMS, 991 dialer, help screen, Going out reminder, guide, Quick exit, dark mode) on the OnePlus 12R and reported no problems. **iPhone is still untested.** Hamza told the team about the D44 change (tap + confirm instead of the 2-second hold).
 5. How to run on the phone: USB debugging on, Expo Go installed, then `adb reverse tcp:8081 tcp:8081`, `npx expo start --localhost`, and open `exp://127.0.0.1:8081` in Expo Go.
