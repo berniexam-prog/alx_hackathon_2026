@@ -20,7 +20,7 @@
 
 - **Navigation:** Expo Router root Stack with native tabs for Home, Protect, and Help. Community is not in the initial demo (D19). Keep SOS and Quick exit accessible globally.
 - **Quick exit:** a root-level full-screen neutral overlay, not a pushed route, so the active screen is covered without relying on back-stack behavior. A long-press returns; no content is deleted (D5–D7). Provide an accessible screen-reader label while keeping the visual screen blank. It is not a lock and cannot guarantee that the app is hidden from the OS app switcher.
-- **SOS (replanned 2026-12-05, D26–D41):** saved contacts (up to 5) in app-private storage; 2 s hold or widget countdown; one fresh foreground location fix; SMS composer to all contacts (direct SMS only in the Android demo build); then the 991 dialer; help screen; Going out with local notifications. No background location tasks.
+- **SOS (replanned 2026-12-05, D26–D41):** saved contacts (up to 5) in app-private storage; tap + confirmation (D44) or widget countdown; one fresh foreground location fix; SMS composer to all contacts (direct SMS only in the Android demo build); then the 991 dialer; help screen; Going out with local notifications. No background location tasks.
 - **Map link:** use a Google Maps URL for an opted-in location preview/message (D24). Tell users that Google receives coordinates when the link is opened.
 - **Image Shield:** system image picker → device-local downsample/normalization → in-memory perceptual hash → local comparison. Retain only the reference hash, never the source image. Keep partner-upload simulation entirely local.
 - **Evidence Vault:** copy the selected screenshot into app-private storage; persist a small, namespaced metadata index locally. Do not upload screenshots. Delete files only on explicit item deletion or clear-vault action (D16–D18).
@@ -74,7 +74,7 @@ No accounts or server-side user records are introduced.
 
 ### SOS
 
-- **Inputs:** saved contacts (D26); trigger source (in-app hold or widget deep link, D27).
+- **Inputs:** saved contacts (D26); trigger source (in-app confirmation, D44, or widget deep link, D27).
 - **Location:** always requested (D28); request foreground permission and fetch a fresh one-time location. If denied/unavailable/timed out, show the exact D15 notice and continue with the no-location message (D14–D15). Never fall back to a cached/last-known position.
 - **Message:** use the exact D35 templates, allow review/editing in the OS composer; only the Android demo build sends directly (D30).
 - **Map URL:** construct a Google Maps URL from the fresh coordinates. The preview should make the D24 provider disclosure visible before the user opens a messaging app.
@@ -133,7 +133,7 @@ Finalize exact route/component grouping after the mockup is approved. Keep non-r
 | Area | Required verification |
 |---|---|
 | Image Shield | Same image blocks; resized and lightly cropped versions block; unrelated image is allowed; unsupported/corrupt image shows error; cancel does nothing; no image bytes or hashes appear in logs/network requests.|
-| SOS | On physical iOS and Android devices, verify saved contacts persist and delete correctly, the 2 s hold and widget countdown/cancel work, SMS addresses all contacts with the D35 text, one-time permission works, denied/unavailable/timeout uses exact D15 text, and no stale location is shared. Confirm Android's SMS status is not shown as delivered.|
+| SOS | On physical iOS and Android devices, verify saved contacts persist and delete correctly, the SOS confirmation (D44) and widget countdown/cancel work, SMS addresses all contacts with the D35 text, one-time permission works, denied/unavailable/timeout uses exact D15 text, and no stale location is shared. Confirm Android's SMS status is not shown as delivered.|
 | Emergency dial | Verify only 991 (D38) opens the dialer; cancel/back does not imply a call occurred.|
 | Quick exit | Verify from every tab, plain content-free screen, long-press return, no hidden back route, screen-reader label, app-switcher limitation, and no data deletion.|
 | Evidence Vault | Add, persist across app restart, delete one, clear all, handle storage-full/copy/index failures, and test backup exclusion/disclosure on real iOS and Android builds.|

@@ -1,27 +1,29 @@
-// Hands the location fix started during the 2-second hold to the SOS screen (spec: the fix is
-// taken while the hold runs). Only lives in memory; discarded if the hold is released early.
+// The SOS screen starts a location fix as soon as it opens on the "Send SOS?" confirmation
+// (D44), without a permission prompt, so no time is lost while she reads. It lives only in
+// memory and is discarded if she cancels.
 import { startLocationFix, type PendingFix } from "@/lib/sosLocation";
 
-const MAX_HANDOFF_AGE_MS = 5_000;
+/** An early fix older than this when she confirms is replaced by a new one. */
+const MAX_EARLY_FIX_AGE_MS = 30_000;
 
 let pending: { fix: PendingFix; startedAt: number } | null = null;
 
-export function beginHoldFix(): void {
-  discardHoldFix();
+export function beginEarlyFix(): void {
+  discardEarlyFix();
   pending = { fix: startLocationFix(false), startedAt: Date.now() };
 }
 
-export function discardHoldFix(): void {
+export function discardEarlyFix(): void {
   pending?.fix.cancel();
   pending = null;
 }
 
-/** Returns the fix started during the hold, or a new one (which may prompt for permission). */
+/** Returns the early fix, or a new one (which may prompt for permission, D28). */
 export function takeFixForSos(): PendingFix {
   const current = pending;
   pending = null;
-  if (current && Date.now() - current.startedAt <= MAX_HANDOFF_AGE_MS) {
-    // A hold-time fix that failed only because permission wasn't granted yet gets a second
+  if (current && Date.now() - current.startedAt <= MAX_EARLY_FIX_AGE_MS) {
+    // An early fix that failed only because permission wasn't granted yet gets a second
     // chance with a prompt (D28: ask again at SOS time).
     let cancelled = false;
     let retry: PendingFix | null = null;

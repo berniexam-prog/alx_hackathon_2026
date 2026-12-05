@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
-import { SosHoldButton } from "@/components/SosHoldButton";
+import { SosButton } from "@/components/SosButton";
 
 const tools = [
   {
@@ -47,7 +47,7 @@ export default function HomeScreen() {
         </Text>
         <View style={styles.buttonRow}>
           <View style={styles.fullRow}>
-            <SosHoldButton label="Get help now" />
+            <SosButton label="Get help now" />
           </View>
           <Pressable
             accessibilityRole="button"

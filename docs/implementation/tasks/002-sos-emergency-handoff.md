@@ -20,7 +20,7 @@ Hamza replanned SOS on 2026-12-05. When she presses SOS, her location goes to he
 
 |Slice|Scope|Decisions|
 |---|---|---|
-|A — Core SOS|Contact setup (up to 5, on device), 2 s hold trigger, fresh location, SMS composer to all contacts, D15 fallback, help screen (Police near you, WhatsApp per contact, I'm safe now), dialer step once number is confirmed.|D26, D27 (in-app), D28, D29, D31, D32, D35, D37|
+|A — Core SOS|Contact setup (up to 5, on device), tap + "Send SOS?" confirmation (D44), fresh location, SMS composer to all contacts, D15 fallback, help screen (Police near you, WhatsApp per contact, I'm safe now), dialer step once number is confirmed.|D26, D27 (in-app), D28, D29, D31, D32, D35, D37|
 |B — Going out|Contacts + note + check-in time, location message, local check-in notifications (neutral by default, setting for direct wording), I'm safe / Get help, WhatsApp live-location button.|D34, D35, D39|
 |C — Emergency SOS setup guide|Static guided page for iPhone and Android Emergency SOS.|D36|
 |D — Android direct SMS (demo build)|Direct SMS sending in a separate Android demo build profile only.|D30|
@@ -45,7 +45,7 @@ Hamza replanned SOS on 2026-12-05. When she presses SOS, her location goes to he
 ## Acceptance criteria
 
 - Up to 5 contacts can be added (typed or picked), edited and deleted; they persist across restart and are never sent anywhere except in the user's own messages. A 6th is refused clearly.
-- In-app SOS needs a 2-second hold; a short tap does nothing harmful and explains "Hold to send SOS". The widget opens a 5-second countdown; Cancel stops everything.
+- In-app SOS is a tap followed by the D44 confirmation; Cancel sends nothing. The widget (roadmap) opens a 5-second countdown; Cancel stops everything.
 - Each SOS uses a fresh fix; on denial/unavailable/timeout the exact D15 text appears and the no-location message is used. No stale location, ever.
 - The SMS composer opens addressed to all saved contacts with the exact D35 text; on Android demo builds it is sent directly and the app says "sent from your phone", not "delivered".
 - After SMS, the dialer opens with 991. The help screen shows all D32 actions ("Call police (991)"); "Police near you" opens Google Maps.
@@ -73,11 +73,12 @@ All five planning questions were answered on 2026-12-05 (D26–D41). Remaining:
 
 |Slice|State|Verified so far|
 |---|---|---|
-|A — Core SOS|Built: `src/app/sos.tsx`, `src/app/sos-contacts.tsx`, `src/components/SosHoldButton.tsx`, `src/lib/sos*.ts`, `src/lib/handoff.ts`, `src/lib/localStore.ts`.|Lint, typecheck, Expo Doctor, unit tests (`npm run test:sos`). **Not yet run on a phone.**|
+|A — Core SOS|Built: `src/app/sos.tsx`, `src/app/sos-contacts.tsx`, `src/components/SosButton.tsx`, `src/lib/sos*.ts`, `src/lib/handoff.ts`, `src/lib/localStore.ts`.|Lint, typecheck, Expo Doctor, unit tests (`npm run test:sos`). **Not yet run on a phone.**|
 |B — Going out|Built: `src/app/going-out.tsx`, `src/lib/goingOut*.ts`, `src/lib/checkInNotifications.ts`, `src/components/CheckInResponder.tsx`. Reminders at check-in time and every 10 min for 30 min.|Same as A. **Not yet run on a phone.** No-location message approved (D43).|
 |C — Emergency SOS guide|Built: `src/app/sos-guide.tsx`, linked from Help → Emergency.|Lint, typecheck. Steps must be checked on a real iPhone and the OnePlus 12R.|
 |D — Android direct SMS|Deferred to the roadmap by Hamza on 2026-12-05 (needs a native build; no EAS for now).|—|
 |E — Widgets|Deferred to the roadmap by Hamza on 2026-12-05 (needs a native build; no EAS for now).|—|
 
 3. ~~Going out no-location wording~~: resolved by D43.
-4. Device checks for A–C on the OnePlus 12R over USB (Expo Go), then iPhone when available.
+4. Device checks for A–C on the OnePlus 12R over USB (Expo Go), then iPhone when available. **2026-12-05:** the app loads on the OnePlus 12R in Expo Go and the Home screen and "Send SOS?" confirmation render correctly. Later the same day Hamza ran the hand-test checklist (contacts, SMS, 991 dialer, help screen, Going out reminder, guide, Quick exit, dark mode) on the OnePlus 12R and reported no problems. **iPhone is still untested.** Hamza told the team about the D44 change (tap + confirm instead of the 2-second hold).
+5. How to run on the phone: USB debugging on, Expo Go installed, then `adb reverse tcp:8081 tcp:8081`, `npx expo start --localhost`, and open `exp://127.0.0.1:8081` in Expo Go.
