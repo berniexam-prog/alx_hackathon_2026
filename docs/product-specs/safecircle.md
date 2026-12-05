@@ -20,7 +20,7 @@ The expected user is a person seeking prevention, incident-response, or recovery
 | Respond | SOS (saved contacts, location SMS, police dialer, home-screen widget) and Going out check-in | Must ship (**D26**–**D41**) |
 | Respond | Quick exit | Required; immediately replaces the current view with a neutral, content-free screen (**D5**) |
 | Recover | AI support companion | Must ship in the overall product; owned by the other team members. This plan covers only the app integration boundary, not the companion's content, behavior, or implementation |
-| Recover | Counselors and hotline | Counselor mock listings and verified Ethiopia-specific hotline information |
+| Recover | Support directory and hotline | Real Ethiopian support services from official sources, with fictional counsellor listings kept as labelled demo examples (**D46**–**D51**) |
 | Recover | Anonymous Community | Excluded from the initial mobile demo (**D19**) |
 
 The initial demo includes Report Helper and counselor mock listings, but not Anonymous Community (**D19**). If time forces further cuts, the remaining order is Report Helper → counselor booking; PDF export is already deferred (**D18**). Image Shield, SOS, and the AI companion remain must-ship product features. Any change to that priority is a team decision.
@@ -33,7 +33,7 @@ Approved information architecture from the Phase 5 clickable mockup; not a new b
 
 - **Home:** SafeCircle introduction, shortcuts to Protect and Help, persistent access to SOS.
 - **Protect:** Image Shield, Evidence Vault, and Report Helper.
-- **Help:** AI companion entry point (teammate-owned), counselor mock listings, and hotline information.
+- **Help:** AI companion entry point (teammate-owned), the support directory (**D46**), and hotline information.
 - **Global:** SOS access and Quick exit, available from every app destination, plus a neutral home-screen widget that opens SOS (**D33**, **D41**).
 
 The approved mockup uses three primary destinations because Anonymous Community is excluded from the initial demo (**D19**). The precise navigation control, labels, and Quick exit placement are set by the approved mockup.
@@ -101,7 +101,9 @@ The user enters a content link and brief reason for TikTok. SafeCircle prepares 
 
 ### Help
 
-The screen provides access to the teammate-owned AI companion, mock counselor listings, and hotline information.
+The screen provides access to the teammate-owned AI companion, the support directory, and hotline information.
+
+The support directory lists real Ethiopian organisations only, each with an official source and the date it was checked (**D46**, **D47**). Contact goes through the phone's dialer, browser or maps; there is no booking. It states plainly that a call shows her number to the organisation and stays in her call history; it claims no anonymity and records nothing about what she views (**D48**). Fictional listings appear only under "Demo examples" (**D49**); real individual counsellors are a roadmap item (**D50**). Layout: **D51**; details in task 008.
 
 The AI teammates must provide an agreed API and UX/safety handoff before mobile AI integration is designed (**D20**). This plan does not invent the companion's prompt, crisis behavior, request/response format, or AI-specific copy. Existing safety requirements still apply: crisis language must surface hotline and SOS options immediately, and the AI must not claim legal or medical certainty. Prompt changes remain subject to human review by the companion owners.
 

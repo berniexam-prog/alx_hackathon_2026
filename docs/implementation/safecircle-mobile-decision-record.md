@@ -61,6 +61,19 @@ Hamza replanned SOS on 2026-12-05; the team agreed and Hamza locked D26–D41 th
 |D44|In the app, SOS is a tap followed by a confirmation screen instead of a 2-second hold: "Send SOS?" / "Your emergency contacts will get a message with your location. Then your phone will open 991." with "Send SOS" and "Cancel" (with no saved contacts: "You have no emergency contacts saved. Your phone will open 991."). The location fix starts when the confirmation opens. Supersedes the in-app part of D27; the widget countdown is unchanged. Approved by Hamza.|2026-12-05|LOCKED|
 |D45|Image Shield stays the working, photo-fingerprint feature for the demo. The team's larger idea, platform-level protection of the person (verify with live video at signup, then every upload showing that person's face is checked against their permission: allow, block or ask), is shown only as a clearly labelled concept preview and as the pitch's roadmap. The app does not detect or recognise faces or store biometric data; results in the preview are simulated. The preview does not use the camera (Hamza, 2026-12-05). Team agreed (reported by Hamza).|2026-12-05|LOCKED|
 
+## Support directory decisions (2026-12-05)
+
+Hamza decided these on 2026-12-05 (task 008); team notice pending. They amend D19: the counsellor mock listings become "Demo examples" inside a real support directory.
+
+|#|Decision|Date|Status|
+|---|---|---|---|
+|D46|The Help counsellor listings become a **Support directory** of real Ethiopian organisations. Organisations only; no booking, no accounts. Contact goes through the phone's own dialer, browser or maps app; SafeCircle never places a call.|2026-12-05|LOCKED|
+|D47|An entry is verified when its contact detail appears on the organisation's own website or in an official UN or government publication. Each entry records the source link and the date it was checked; Hamza approves every entry before it ships. Services a source says have closed are excluded (e.g. Setaweet Alegnta 6388, closed 2025).|2026-12-05|LOCKED|
+|D48|The directory shows this note and makes no anonymity claim: "SafeCircle doesn't save or share which service you look at. If you call, the organisation will see your phone number, and the call will appear in your phone's call history. You can ask them how they keep your information private." The app keeps no record of which entries were viewed or tapped.|2026-12-05|LOCKED|
+|D49|The fictional counsellor listings stay, in a separate section labelled "Demo examples" at the bottom of the directory, never mixed with real entries.|2026-12-05|LOCKED|
+|D50|Real individual counsellors (not part of an organisation) are a roadmap item, not in the demo. Adding them needs a licence or registration check, the person's written consent, and a call check. The demo examples show the idea with fictional people.|2026-12-05|LOCKED|
+|D51|Directory layout: an "In danger right now?" strip (Call police 991, SOS) at the top; real entries grouped by what they offer, each card showing its source and checked date; an honest empty state for a group with no verified entry; the D48 note; then Demo examples.|2026-12-05|LOCKED|
+
 ## Deferred to later phases
 
 - The approved Phase 5 mockup is the visual baseline; any implementation mismatch must be raised for a decision, not silently resolved.
@@ -82,4 +95,4 @@ Hamza replanned SOS on 2026-12-05; the team agreed and Hamza locked D26–D41 th
 
 ## Superseding decisions
 
-D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D11, D13, D14, D15 and D24 remain in force.
+D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D46 and D49 amend D19 (counsellor listings). D11, D13, D14, D15 and D24 remain in force.
