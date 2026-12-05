@@ -19,7 +19,7 @@
 ## Deferred until verification
 
 - ~~Select the pure-JS pixel decoder and numeric pHash threshold only after the native spike passes the same/resized/light-crop/unrelated fixture set.~~ Selected in TD6/TD7 from the Node spike; on-device (Hermes, iOS, Android) confirmation is still pending in Task 003.
-- Select the platform-specific Evidence Vault backup-exclusion mechanism only after SDK 58 / iOS / Android verification. Do not edit generated native folders by hand.
+- ~~Select the platform-specific Evidence Vault backup-exclusion mechanism only after SDK 58 / iOS / Android verification.~~ Chosen 2026-12-05 (task 004, Q1 = A): `expo-file-system` ~58 has no backup-exclusion API. Android uses `android.allowBackup: false` in `app.json`, which does not stop Android 12+ device-to-device transfer. iOS has no exclusion in the demo (it would need a native module). Both gaps get the D17 disclosure. Revisit with a native module after the demo. Do not edit generated native folders by hand.
 - Do not add a mobile AI API client until the teammate-owned API and UX/safety handoff is documented and reviewed.
 
 If implementation evidence requires changing one of these mechanisms, update this file and the task doc before proceeding. Any change to user-visible behavior or privacy must be brought back to the owner as a new decision.
