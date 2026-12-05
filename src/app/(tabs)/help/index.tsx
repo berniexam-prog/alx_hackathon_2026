@@ -10,7 +10,6 @@ export default function HelpScreen() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Help</Text>
       <Text style={[styles.title, { color: colors.text }]}>
         You do not have to figure it out alone.
       </Text>
@@ -76,14 +75,14 @@ export default function HelpScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -102,7 +101,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 4,
   },
   aiTitle: {
@@ -116,7 +115,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     borderRadius: 999,
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     overflow: "hidden",
     paddingHorizontal: 9,
     paddingVertical: 5,

@@ -1,5 +1,5 @@
 // Web version of localStore: namespaced keys in this browser's localStorage (no server).
-// Cleared if the person clears site data for SafeCircle in their browser.
+// Cleared if the person clears site data for Mishigua in their browser.
 const PREFIX = "safecircle/";
 
 /** Returns null if nothing is saved. */

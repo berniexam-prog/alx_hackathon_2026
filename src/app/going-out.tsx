@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import {
   cancelCheckInReminders,
   ensureNotificationPermission,
@@ -128,7 +129,7 @@ export default function GoingOutScreen() {
       await saveTrip(next);
     } catch {
       // The message was sent; the trip still runs for this session even if it can't be saved.
-      setStatus("We couldn’t save this trip on your phone. Keep SafeCircle open to check in.");
+      setStatus("We couldn’t save this trip on your phone. Keep Mishigua open to check in.");
     }
     if (!mounted.current) return;
     setRemindersOff(off);
@@ -200,7 +201,7 @@ export default function GoingOutScreen() {
 
   const header = (
     <>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Going out</Text>
+      <Breadcrumb>Going out</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Let someone know</Text>
     </>
   );
@@ -281,7 +282,7 @@ export default function GoingOutScreen() {
           </Text>
           {remindersOff && (
             <Text style={[styles.small, { color: colors.danger }]}>
-              Notifications are off for SafeCircle, so you won’t get a reminder. Open SafeCircle to check in.
+              Notifications are off for Mishigua, so you won’t get a reminder. Open Mishigua to check in.
             </Text>
           )}
         </View>
@@ -414,7 +415,7 @@ export default function GoingOutScreen() {
             ))}
           </View>
           <Text style={[styles.small, { color: colors.muted }]}>
-            Reminders can appear on your lock screen. Neutral wording doesn’t say what SafeCircle is for.
+            Reminders can appear on your lock screen. Neutral wording doesn’t say what Mishigua is for.
           </Text>
 
           <Text style={[styles.small, { color: colors.muted }]}>{MAPS_DISCLOSURE}</Text>
@@ -444,14 +445,14 @@ function notSentText(outcome: SmsOutcome): string {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
     marginBottom: 6,
   },
@@ -470,11 +471,11 @@ const styles = StyleSheet.create({
   cardTitle: {
     flexShrink: 1,
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   big: {
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "600",
   },
   small: {
     fontSize: 12,
@@ -487,7 +488,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
     marginTop: 6,
   },
   input: {
@@ -532,7 +533,7 @@ const styles = StyleSheet.create({
   },
   section: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 4,
     marginTop: 20,
   },

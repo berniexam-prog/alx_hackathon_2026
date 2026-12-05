@@ -17,7 +17,7 @@ export default function TabsLayout() {
       // Web only (D53): the default active-tab pill is dark grey, unreadable with the accent label.
       indicatorColor={Platform.OS === "web" ? colors.tint : undefined}
     >
-      <NativeTabs.Trigger name="index">
+      <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Icon
           sf={{ default: "house", selected: "house.fill" }}
           md="home"

@@ -6,6 +6,7 @@ import { ScreenShell } from "@/components/ScreenShell";
 import { SosButton } from "@/components/SosButton";
 import { useApp } from "@/components/AppProvider";
 import { POLICE_NEAR_YOU_URL, POLICE_NUMBER, policeDialUrl } from "@/lib/sos";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 export default function EmergencyInfoScreen() {
   const { colors } = useApp();
@@ -22,7 +23,7 @@ export default function EmergencyInfoScreen() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Help / Emergency</Text>
+      <Breadcrumb>Help / Emergency</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Immediate help</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
         Tap the button to alert your emergency contacts, or call the police.
@@ -81,14 +82,14 @@ export default function EmergencyInfoScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {

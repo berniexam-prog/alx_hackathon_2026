@@ -131,7 +131,7 @@ export default function SosScreen() {
     discardEarlyFix();
     fixRef.current?.cancel();
     if (router.canGoBack()) router.back();
-    else router.replace("/");
+    else router.replace("/home");
   };
 
   const continueWithoutLocation = guarded(async () => {
@@ -170,7 +170,6 @@ export default function SosScreen() {
     const noContacts = contactsState === "none" || contactsState === "error";
     return (
       <ScreenShell showSos={false}>
-        <Text style={[styles.eyebrow, { color: colors.danger }]}>SOS</Text>
         <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
           Send SOS?
         </Text>
@@ -197,7 +196,6 @@ export default function SosScreen() {
   if (phase !== "help") {
     return (
       <ScreenShell showSos={false}>
-        <Text style={[styles.eyebrow, { color: colors.danger }]}>SOS</Text>
         <Text style={[styles.title, { color: colors.text }]}>Sending SOS</Text>
         {phase === "locationFailed" ? (
           <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.danger }]}>
@@ -230,7 +228,6 @@ export default function SosScreen() {
 
   return (
     <ScreenShell showSos={false}>
-      <Text style={[styles.eyebrow, { color: colors.danger }]}>SOS</Text>
       <Text style={[styles.title, { color: colors.text }]}>Get help</Text>
 
       <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -313,7 +310,7 @@ function outcomeText(outcome: SmsOutcome, kind: "sos" | "all-clear"): string {
   const what = kind === "sos" ? "SOS message" : "“I'm safe now” message";
   switch (outcome) {
     case "sent":
-      return `Your ${what} was sent from your messages app. SafeCircle can’t confirm it was delivered.`;
+      return `Your ${what} was sent from your messages app. Mishigua can’t confirm it was delivered.`;
     case "unknown":
       return `Your messages app opened with your ${what}. Check there that it was sent.`;
     case "cancelled":
@@ -373,14 +370,14 @@ function SmsStatus({
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
     marginBottom: 14,
   },
@@ -394,7 +391,7 @@ const styles = StyleSheet.create({
   boxTitle: {
     flexShrink: 1,
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 20,
   },
   boxAction: {
@@ -417,7 +414,7 @@ const styles = StyleSheet.create({
   },
   section: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 8,
     marginTop: 18,
   },
@@ -445,6 +442,6 @@ const styles = StyleSheet.create({
   sendLabel: {
     color: "#FFFFFF",
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "600",
   },
 });

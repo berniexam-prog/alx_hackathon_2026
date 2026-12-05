@@ -5,6 +5,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import { buildReportDraft } from "@/lib/reportHelper";
 import { ActionButton } from "@/components/ActionButton";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 type CopyState = "idle" | "copying" | "success" | "error";
 
@@ -53,10 +54,10 @@ export function ReportHelper() {
 
   return (
     <>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect / Report Helper</Text>
+      <Breadcrumb>Protect / Report Helper</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Prepare a TikTok report</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
-        This draft is for you to review and copy. SafeCircle does not submit it.
+        This draft is for you to review and copy. Mishigua does not submit it.
       </Text>
 
       <View style={styles.stack}>
@@ -119,7 +120,7 @@ export function ReportHelper() {
         </View>
 
         <ActionButton
-          accessibilityHint="Copies the draft to your clipboard. SafeCircle does not submit the report."
+          accessibilityHint="Copies the draft to your clipboard. Mishigua does not submit the report."
           disabled={isCopying}
           fullWidth
           label={isCopying ? "Copying…" : "Copy draft"}
@@ -154,14 +155,14 @@ export function ReportHelper() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -178,7 +179,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   input: {
     borderRadius: 12,

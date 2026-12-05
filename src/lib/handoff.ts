@@ -4,7 +4,7 @@ import { Linking } from "react-native";
 
 export type SmsOutcome = "sent" | "cancelled" | "unknown" | "unavailable" | "failed";
 
-/** Opens the SMS composer; on Android it resolves when the user comes back to SafeCircle. */
+/** Opens the SMS composer; on Android it resolves when the user comes back to Mishigua. */
 export async function openSms(phones: string[], text: string): Promise<SmsOutcome> {
   try {
     if (!(await SMS.isAvailableAsync())) return "unavailable";

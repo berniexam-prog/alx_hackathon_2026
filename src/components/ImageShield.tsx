@@ -5,6 +5,7 @@ import { useApp } from "@/components/AppProvider";
 import { candidateHash, compareHashes, referenceHashes } from "@/lib/phash";
 import { pickImage, workingCopyLuminance } from "@/lib/imageShieldPipeline";
 import { loadReference, saveReference, type ImageShieldReference } from "@/lib/imageShieldStore";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 type Busy = null | "reference" | "candidate";
 type Outcome = null | "blocked" | "allowed" | "error";
@@ -81,7 +82,7 @@ export function ImageShield() {
 
   return (
     <>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect / Image Shield</Text>
+      <Breadcrumb>Protect / Image Shield</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Check an image</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
         Images are compared on this device and are never uploaded.
@@ -163,14 +164,14 @@ export function ImageShield() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   cardText: {
     fontSize: 13,
@@ -207,6 +208,6 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   strong: {
-    fontWeight: "700",
+    fontWeight: "600",
   },
 });

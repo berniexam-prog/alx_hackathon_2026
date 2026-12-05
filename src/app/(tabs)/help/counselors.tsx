@@ -4,13 +4,14 @@ import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
 import { counselors } from "@/data/counselors";
 import { router } from "expo-router";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 export default function CounselorsScreen() {
   const { colors } = useApp();
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Help / Counselors</Text>
+      <Breadcrumb>Help / Counselors</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Support options</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
         Fictional demo listings. No real contact details are included.
@@ -47,14 +48,14 @@ export default function CounselorsScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -75,14 +76,14 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     borderRadius: 999,
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     overflow: "hidden",
     paddingHorizontal: 9,
     paddingVertical: 5,
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 4,
     marginTop: 8,
   },

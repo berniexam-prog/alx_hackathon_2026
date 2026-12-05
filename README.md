@@ -1,8 +1,8 @@
-# SafeCircle
+# Mishigua (ምሽጓ)
 
-SafeCircle helps women protect themselves from online violence, get help during an incident, and recover afterward. It is an Expo app for iOS and Android that also runs as a website.
+Mishigua (Amharic for "her stronghold"; formerly SafeCircle) helps women protect themselves from online violence, get help during an incident, and recover afterward. It is an Expo app for iOS and Android that also runs as a website.
 
-**Try it live:** https://alx-womens-hackathon.expo.app
+**Try it live:** https://alx-womens-hackathon.expo.app (the front page explains the app; "Open the app" goes to it)
 
 Everything stays on the device or in the browser: there are no accounts and no server for app data. Image Shield images are never uploaded.
 

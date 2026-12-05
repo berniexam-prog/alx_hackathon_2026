@@ -1,8 +1,9 @@
 import { Platform, StyleSheet, Text, View } from "react-native";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
-// D36: guide to the phone's own Emergency SOS. SafeCircle does not control these features.
+// D36: guide to the phone's own Emergency SOS. Mishigua does not control these features.
 const IPHONE_STEPS = [
   "Open Settings, then Emergency SOS.",
   "Turn on Call with Hold and Release, or Call with 5 Button Presses.",
@@ -26,11 +27,11 @@ export default function SosGuideScreen() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Help / Phone settings</Text>
+      <Breadcrumb>Help / Phone settings</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Your phone’s Emergency SOS</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
-        Your phone has its own emergency feature that works even when SafeCircle is closed. Setting it up gives
-        you a backup. SafeCircle does not control it.
+        Your phone has its own emergency feature that works even when Mishigua is closed. Setting it up gives
+        you a backup. Mishigua does not control it.
       </Text>
       {sections.map((section) => (
         <View
@@ -59,14 +60,14 @@ export default function SosGuideScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   step: {
     flexDirection: "row",
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
   stepNumber: {
     borderRadius: 11,
     fontSize: 12,
-    fontWeight: "800",
+    fontWeight: "600",
     height: 22,
     lineHeight: 22,
     overflow: "hidden",

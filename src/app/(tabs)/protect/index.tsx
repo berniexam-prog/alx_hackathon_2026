@@ -30,7 +30,6 @@ export default function ProtectScreen() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect</Text>
       <Text style={[styles.title, { color: colors.text }]}>Your tools, in one place.</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
         Choose what would help right now. Your images and evidence stay on this device.
@@ -91,14 +90,14 @@ export default function ProtectScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -120,14 +119,14 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     borderRadius: 999,
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     overflow: "hidden",
     paddingHorizontal: 9,
     paddingVertical: 3,
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 4,
   },
   cardDescription: {

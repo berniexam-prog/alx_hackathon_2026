@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   compactLabel: {
     color: "#FFFFFF",
     fontSize: 13,
-    fontWeight: "800",
+    fontWeight: "600",
     letterSpacing: 0.5,
   },
   largeWrap: {
@@ -62,6 +62,6 @@ const styles = StyleSheet.create({
   largeLabel: {
     color: "#FFFFFF",
     fontSize: 15,
-    fontWeight: "800",
+    fontWeight: "600",
   },
 });

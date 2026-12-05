@@ -9,9 +9,9 @@ export function QuickExitOverlay({ onReturn }: QuickExitOverlayProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Return to SafeCircle"
+      accessibilityLabel="Return to Mishigua"
       accessibilityHint="Long-press this screen to return, or use the accessibility action."
-      accessibilityActions={[{ name: "activate", label: "Return to SafeCircle" }]}
+      accessibilityActions={[{ name: "activate", label: "Return to Mishigua" }]}
       accessibilityViewIsModal
       delayLongPress={800}
       onAccessibilityAction={({ nativeEvent }) => {

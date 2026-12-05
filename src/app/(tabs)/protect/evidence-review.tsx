@@ -7,6 +7,7 @@ import { useApp } from "@/components/AppProvider";
 import { evidenceTitle } from "@/components/EvidenceVault";
 import { ScreenShell } from "@/components/ScreenShell";
 import { findEvidence, type VaultEntry } from "@/lib/evidenceStore";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 /**
  * Full-size review of one saved screenshot. A route (not a native modal) so
@@ -36,7 +37,7 @@ export default function EvidenceReviewRoute() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect / Evidence Vault</Text>
+      <Breadcrumb>Protect / Evidence Vault</Breadcrumb>
       {state === "loading" && <ActivityIndicator color={colors.accent} style={styles.spinner} />}
       {state === "error" && (
         <Text
@@ -77,14 +78,14 @@ export default function EvidenceReviewRoute() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 20,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 26,
   },
   intro: {
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
     marginTop: 14,
   },
   body: {

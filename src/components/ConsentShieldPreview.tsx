@@ -3,6 +3,7 @@ import { useFocusEffect } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 /**
  * Consent Shield concept preview (task 007, D45). Everything here is
@@ -26,7 +27,7 @@ const WHAT_IT_WOULD_TAKE = [
   "Lookalikes, twins and group photos need human review and an appeal route.",
   "News and public-interest content need clear exceptions.",
   "You can withdraw an approval at any time and the post is taken down.",
-  "Today, SafeCircle’s working Image Shield protects specific photos without storing any face data.",
+  "Today, Mishigua’s working Image Shield protects specific photos without storing any face data.",
 ];
 
 const SIMULATED_CHECK_MS = 2000;
@@ -72,10 +73,10 @@ export function ConsentShieldPreview() {
 
   return (
     <>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect / Consent Shield</Text>
+      <Breadcrumb>Protect / Consent Shield</Breadcrumb>
       <Text style={[styles.title, strong]}>Your face, your permission</Text>
       <Text style={[styles.intro, muted]}>
-        A preview of how SafeCircle could work with social platforms in the future.
+        A preview of how Mishigua could work with social platforms in the future.
       </Text>
 
       <View style={styles.stack}>
@@ -243,15 +244,15 @@ export function ConsentShieldPreview() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: { fontSize: 11, fontWeight: "700", letterSpacing: 1, marginBottom: 8, textTransform: "uppercase" },
-  title: { fontSize: 24, fontWeight: "700", lineHeight: 30 },
+  eyebrow: { fontSize: 11, fontWeight: "600", letterSpacing: 1, marginBottom: 8, textTransform: "uppercase" },
+  title: { fontSize: 24, fontWeight: "600", lineHeight: 30 },
   intro: { fontSize: 14, lineHeight: 20, marginBottom: 18, marginTop: 7 },
   stack: { gap: 12 },
   banner: { borderRadius: 13, borderWidth: 1, fontSize: 13, lineHeight: 19, padding: 12 },
-  bold: { fontWeight: "700" },
+  bold: { fontWeight: "600" },
   card: { borderRadius: 14, borderWidth: 1, gap: 8, padding: 14 },
   locked: { opacity: 0.55 },
-  cardTitle: { fontSize: 14, fontWeight: "700" },
+  cardTitle: { fontSize: 14, fontWeight: "600" },
   cardText: { fontSize: 13, lineHeight: 19 },
   faceWrap: { alignItems: "center", paddingVertical: 6 },
   face: {
@@ -272,12 +273,12 @@ const styles = StyleSheet.create({
   radio: { alignItems: "center", borderRadius: 10, borderWidth: 2, height: 20, justifyContent: "center", width: 20 },
   radioDot: { borderRadius: 5, height: 10, width: 10 },
   optionText: { flex: 1 },
-  optionLabel: { fontSize: 14, fontWeight: "700" },
+  optionLabel: { fontSize: 14, fontWeight: "600" },
   note: { fontSize: 12, lineHeight: 18 },
   row: { flexDirection: "row", gap: 8 },
   rowItem: { flex: 1 },
   link: { alignSelf: "flex-start", justifyContent: "center", minHeight: 44 },
-  linkText: { fontSize: 13, fontWeight: "700" },
+  linkText: { fontSize: 13, fontWeight: "600" },
   disclosure: { alignItems: "center", flexDirection: "row", justifyContent: "space-between", minHeight: 44 },
   bulletRow: { flexDirection: "row", gap: 8 },
   bulletText: { flex: 1 },

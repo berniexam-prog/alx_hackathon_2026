@@ -4,6 +4,7 @@ import { AppState, Linking, Platform, Pressable, StyleSheet, Text, TextInput, Vi
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { MAPS_DISCLOSURE, MAX_SOS_CONTACTS, validateContact, type SosContact } from "@/lib/sos";
 import {
   clearPickerCache,
@@ -161,7 +162,7 @@ export default function SosContactsScreen() {
 
   return (
     <ScreenShell>
-      <Text style={[styles.eyebrow, { color: colors.accent }]}>SOS setup</Text>
+      <Breadcrumb>SOS setup</Breadcrumb>
       <Text style={[styles.title, { color: colors.text }]}>Emergency contacts</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
         Up to {MAX_SOS_CONTACTS} people who get your SOS message. They are saved only on this phone.
@@ -288,7 +289,7 @@ export default function SosContactsScreen() {
             <ActionButton fullWidth label="Add a contact" onPress={startAdd} />
           ) : (
             <Text style={[styles.small, { color: colors.muted }]}>
-              You have saved {MAX_SOS_CONTACTS} contacts, the most SafeCircle allows.
+              You have saved {MAX_SOS_CONTACTS} contacts, the most Mishigua allows.
             </Text>
           )}
           {!form && formError && (
@@ -309,7 +310,7 @@ export default function SosContactsScreen() {
         {locationAccess === "blocked" && (
           <>
             <Text style={[styles.cardTitle, { color: colors.text }]}>
-              Location is turned off for SafeCircle. SOS will be sent without it.
+              Location is turned off for Mishigua. SOS will be sent without it.
             </Text>
             <ActionButton label="Open settings" onPress={() => Linking.openSettings()} variant="secondary" />
           </>
@@ -322,14 +323,14 @@ export default function SosContactsScreen() {
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
   },
   intro: {
@@ -349,7 +350,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   small: {
     fontSize: 13,
@@ -357,7 +358,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 12,
-    fontWeight: "700",
+    fontWeight: "600",
     marginTop: 4,
   },
   input: {
@@ -399,7 +400,7 @@ const styles = StyleSheet.create({
   },
   section: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
     marginBottom: 8,
     marginTop: 22,
   },

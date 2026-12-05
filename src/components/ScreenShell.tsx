@@ -2,6 +2,7 @@ import type { PropsWithChildren } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useApp } from "@/components/AppProvider";
+import { FortMark } from "@/components/FortMark";
 import { SosButton } from "@/components/SosButton";
 
 type ScreenShellProps = PropsWithChildren<{
@@ -16,10 +17,8 @@ export function ScreenShell({ children, showSos = true }: ScreenShellProps) {
     <SafeAreaView edges={["top"]} style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.brand}>
-          <View style={[styles.brandMark, { backgroundColor: colors.accent }]}>
-            <Text style={styles.brandMarkText}>S</Text>
-          </View>
-          <Text style={[styles.brandName, { color: colors.text }]}>SafeCircle</Text>
+          <FortMark size={24} />
+          <Text style={[styles.brandName, { color: colors.text }]}>Mishigua</Text>
         </View>
         <View style={styles.actions}>
           {showSos && <SosButton size="compact" />}
@@ -49,7 +48,7 @@ export function ScreenShell({ children, showSos = true }: ScreenShellProps) {
         keyboardShouldPersistTaps="handled"
         style={{ backgroundColor: colors.background }}
       >
-        {children}
+        <View style={styles.column}>{children}</View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -73,21 +72,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
   },
-  brandMark: {
-    alignItems: "center",
-    borderRadius: 9,
-    height: 28,
-    justifyContent: "center",
-    width: 28,
-  },
-  brandMarkText: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "700",
-  },
   brandName: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   actions: {
     flexDirection: "row",
@@ -104,12 +91,17 @@ const styles = StyleSheet.create({
   },
   headerButtonText: {
     fontSize: 12,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   content: {
+    alignItems: "center",
     gap: 0,
     paddingBottom: 24,
     paddingHorizontal: 17,
     paddingTop: 20,
+  },
+  column: {
+    maxWidth: 720,
+    width: "100%",
   },
 });

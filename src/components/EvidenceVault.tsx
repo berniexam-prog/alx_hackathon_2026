@@ -4,6 +4,7 @@ import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import { ActionButton } from "@/components/ActionButton";
 import { useApp } from "@/components/AppProvider";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { normalizeLink } from "@/lib/evidenceIndex";
 import {
   addEvidence,
@@ -17,7 +18,7 @@ import {
 } from "@/lib/evidenceStore";
 
 export const BACKUP_NOTICE =
-  "SafeCircle never uploads your evidence. Your phone's own backups may still include it, or copy it to a new phone. If you delete the app or lose your phone, your evidence may be lost.";
+  "Mishigua never uploads your evidence. Your phone's own backups may still include it, or copy it to a new phone. If you delete the app or lose your phone, your evidence may be lost.";
 
 export function formatSavedAt(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
@@ -182,7 +183,7 @@ export function EvidenceVault() {
   const isBusy = busy !== null;
 
   const eyebrow = (
-    <Text style={[styles.eyebrow, { color: colors.accent }]}>Protect / Evidence Vault</Text>
+    <Breadcrumb>Protect / Evidence Vault</Breadcrumb>
   );
   const notice = (
     <Text style={[styles.notice, { backgroundColor: colors.tint, borderColor: colors.border, color: colors.text }]}>
@@ -505,14 +506,14 @@ function ConfirmBox({
 const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
     letterSpacing: 1,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   title: {
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
     marginBottom: 14,
   },
@@ -555,11 +556,11 @@ const styles = StyleSheet.create({
   },
   symbolText: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   centered: {
     marginBottom: 4,
@@ -567,7 +568,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   cardText: {
     fontSize: 13,
@@ -575,7 +576,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   input: {
     borderRadius: 11,
@@ -625,7 +626,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 11,
-    fontWeight: "700",
+    fontWeight: "600",
   },
   warning: {
     borderRadius: 13,
