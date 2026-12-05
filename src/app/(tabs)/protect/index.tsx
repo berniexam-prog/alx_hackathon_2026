@@ -57,6 +57,14 @@ export default function ProtectScreen() {
                 onPress={() => router.push("/protect/image-shield")}
               />
             )}
+            {tool.title === "Evidence Vault" && (
+              <ActionButton
+                fullWidth
+                label="Open Evidence Vault"
+                onPress={() => router.push("/protect/evidence")}
+                variant="secondary"
+              />
+            )}
             {tool.title === "Consent Shield" && (
               <ActionButton
                 fullWidth

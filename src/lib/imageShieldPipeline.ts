@@ -10,7 +10,7 @@ import { toLuminance, type GrayImage } from "./phash";
  * temporary file it creates (and the picker's cached copy) is deleted.
  */
 
-/** Longest side of the working copy. Matches the calibration (TD6/TD7). */
+/** Longest side of the working copy. Matches the calibration (TD12/TD13). */
 const WORKING_SIZE = 128;
 /** Upper bound for the native decode before resizing (memory guard). */
 const LOAD_LIMIT = 1024;

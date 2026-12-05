@@ -50,7 +50,8 @@
     "lint": "expo lint",
     "test:report-helper": "tsc --ignoreConfig src/lib/reportHelper.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/reportHelper.test.cjs",
     "test:phash": "tsc --ignoreConfig src/lib/phash.ts src/lib/imageDecode.ts --strict --target ES2020 --module commonjs --esModuleInterop --skipLibCheck --outDir .test-build && node --test tests/phash.test.cjs",
-    "test:sos": "tsc --ignoreConfig src/lib/sos.ts src/lib/goingOut.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/sos.test.cjs tests/goingOut.test.cjs"
+    "test:sos": "tsc --ignoreConfig src/lib/sos.ts src/lib/goingOut.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/sos.test.cjs tests/goingOut.test.cjs",
+    "test:evidence": "tsc --ignoreConfig src/lib/evidenceIndex.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/evidenceIndex.test.cjs"
   },
   "private": true
 }
