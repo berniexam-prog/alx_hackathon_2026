@@ -84,6 +84,7 @@ Users need one place on their phone to keep screenshots of abuse, with the date 
 |**New wording not covered by the mockup or Questions 1–4:** "We could not open your vault. Nothing has been deleted." + "Try again" (unreadable index); "We could not delete this item. Try again."; "We could not clear the vault. Try again."; review screen "Link" label and "Back to vault" button; placeholder "tiktok.com/…" in the link field.|Pending — confirm with Hamza/team along with the other new copy.|2026-12-05|
 |**Shared button:** added a `danger` variant to `ActionButton` for "Delete item" / "Clear vault" (mockup uses the SOS colour there).|Technical choice.|2026-12-05|
 |**Bug caught in self-review:** `File.move` is async in expo-file-system ~58; the first draft did not await it, so a failed index write could have been reported as saved. Fixed before commit.|—|2026-12-05|
+|**Thumbnails (first device check, Android).** The mockup list has no image preview; Hamza found items hard to tell apart without one.|**Hamza, 2026-12-05:** add a 72 px thumbnail to each item (tap opens review). Missing files show an empty placeholder. All evidence images use `cachePolicy="memory"` so `expo-image` keeps no disk-cached copies. Visual change beyond the mockup — mention to the team.|2026-12-05|
 
 ## Verification
 

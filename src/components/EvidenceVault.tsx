@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import { ActionButton } from "@/components/ActionButton";
@@ -175,6 +175,9 @@ export function EvidenceVault() {
     }
   };
 
+  const openReview = (id: string) =>
+    router.push({ pathname: "/protect/evidence-review", params: { id } });
+
   const card = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }];
   const isBusy = busy !== null;
 
@@ -207,6 +210,7 @@ export function EvidenceVault() {
             accessibilityIgnoresInvertColors
             accessibilityLabel="Selected screenshot"
             contentFit="contain"
+            cachePolicy="memory"
             source={{ uri: pending.uri }}
             style={[styles.preview, { backgroundColor: colors.tint }]}
           />
@@ -337,26 +341,54 @@ export function EvidenceVault() {
       <View style={[styles.stack, styles.topGap]}>
         {entries.map((entry) => (
           <View key={entry.id} style={card}>
-            {!entry.available ? (
-              <Badge color={colors.danger} label="Unavailable" />
-            ) : entry.id === justAddedId ? (
-              <Badge color={colors.safe} label="Saved just now" />
-            ) : null}
-            <Text style={[styles.cardTitle, { color: colors.text }]}>{evidenceTitle(entry)}</Text>
-            <Text numberOfLines={2} selectable style={[styles.cardText, { color: colors.muted }]}>
-              {entry.available
-                ? (entry.sourceLink ?? "No link added")
-                : "This screenshot is no longer on this device."}
-            </Text>
+            <View style={styles.itemRow}>
+              {entry.available ? (
+                <Pressable
+                  accessibilityHint="Opens the screenshot full size."
+                  accessibilityLabel={`Review ${evidenceTitle(entry)}`}
+                  accessibilityRole="button"
+                  disabled={isBusy}
+                  onPress={() => openReview(entry.id)}
+                >
+                  <Image
+                    accessibilityIgnoresInvertColors
+                    cachePolicy="memory"
+                    contentFit="cover"
+                    recyclingKey={entry.id}
+                    source={{ uri: entry.uri }}
+                    style={[styles.thumb, { backgroundColor: colors.tint, borderColor: colors.border }]}
+                  />
+                </Pressable>
+              ) : (
+                <View
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                  style={[styles.thumb, styles.thumbMissing, { backgroundColor: colors.tint, borderColor: colors.border }]}
+                >
+                  <Text style={[styles.symbolText, { color: colors.muted }]}>—</Text>
+                </View>
+              )}
+              <View style={[styles.flex, styles.itemText]}>
+                {!entry.available ? (
+                  <Badge color={colors.danger} label="Unavailable" />
+                ) : entry.id === justAddedId ? (
+                  <Badge color={colors.safe} label="Saved just now" />
+                ) : null}
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{evidenceTitle(entry)}</Text>
+                <Text numberOfLines={2} selectable style={[styles.cardText, { color: colors.muted }]}>
+                  {entry.available
+                    ? (entry.sourceLink ?? "No link added")
+                    : "This screenshot is no longer on this device."}
+                </Text>
+              </View>
+            </View>
             <View style={styles.buttonRow}>
               <View style={styles.flex}>
                 <ActionButton
                   disabled={isBusy || !entry.available}
                   fullWidth
                   label="Review"
-                  onPress={() =>
-                    router.push({ pathname: "/protect/evidence-review", params: { id: entry.id } })
-                  }
+                  onPress={() => openReview(entry.id)}
                   variant="secondary"
                 />
               </View>
@@ -551,6 +583,23 @@ const styles = StyleSheet.create({
     fontSize: 14,
     minHeight: 44,
     paddingHorizontal: 12,
+  },
+  itemRow: {
+    flexDirection: "row",
+    gap: 12,
+  },
+  itemText: {
+    gap: 6,
+  },
+  thumb: {
+    borderRadius: 10,
+    borderWidth: 1,
+    height: 72,
+    width: 72,
+  },
+  thumbMissing: {
+    alignItems: "center",
+    justifyContent: "center",
   },
   preview: {
     borderRadius: 10,

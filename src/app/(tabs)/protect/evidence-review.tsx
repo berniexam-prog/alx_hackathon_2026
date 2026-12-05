@@ -54,6 +54,7 @@ export default function EvidenceReviewRoute() {
             <Image
               accessibilityIgnoresInvertColors
               accessibilityLabel="Saved screenshot"
+              cachePolicy="memory"
               contentFit="contain"
               onError={() => setState("error")}
               source={{ uri: entry.uri }}
