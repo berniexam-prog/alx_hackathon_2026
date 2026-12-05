@@ -1,6 +1,6 @@
 # 003 — Image Shield
 
-**Status:** BUILT, awaiting on-device check (2026-12-05) — branch `feat/image-shield` (based on `feat/report-helper-support`, because that branch introduces the `protect/` route folder).
+**Status:** BUILT; partly checked on Android (2026-12-05), full device check pending — branch `feat/image-shield` (based on `feat/report-helper-support`, because that branch introduces the `protect/` route folder).
 **Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (`imageScreen()`).
 **Sources:** [product spec](../../product-specs/safecircle.md) §Image Shield, [technical design](../safecircle-mobile-technical-design.md) §Image Shield and §Perceptual hash, [decision record](../safecircle-mobile-decision-record.md), [technical decisions](../technical-decisions.md).
 
@@ -61,13 +61,13 @@ Image Shield is a must-ship feature: the user protects a photo by keeping only i
 - [ ] Picker cancellation has no side effect; temporary outputs are deleted on success and failure.
 - [ ] Only the reference hashes are retained locally.
 - [ ] Types, lint, unit tests and iOS/Android JS bundle export pass.
-- [ ] Hamza checks the flow on physical iOS and Android devices.
+- [ ] Hamza checks the flow on physical iOS and Android devices. (2026-12-05: partly checked on Android; which checks were done is being confirmed.)
 
 ## Found while building (resolved with the owner)
 
 |What was found|Owner's decision|Date|
 |---|---|---|
-|Mockup text "Sample image selected" / "Change sample" was prototype wording; the app shows "Image selected" / "Change image".|Pending — confirm with Hamza/team|2026-12-05|
+|Mockup text "Sample image selected" / "Change sample" was prototype wording; the app shows "Image selected" / "Change image".|Keep "Image selected" / "Change image" (Hamza)|2026-12-05|
 |The mockup does not say when the comparison runs. The app compares as soon as the image to check is picked, and "2. Image to check" stays disabled until a protected image exists.|Pending — confirm with Hamza/team|2026-12-05|
 |The protected image's hashes stay on the device until another image replaces them; there is no "remove" button. Neither the spec nor the decisions cover removal.|Open — ask Hamza/team whether a remove action is wanted|2026-12-05|
 |Interrupted `npm install` runs (flaky network) left `node_modules/source-map` half-extracted, which broke `expo export`. Fixed by reinstalling that package; not a project change.|No decision needed|2026-12-05|
@@ -102,7 +102,9 @@ At 12: no missed matches on images with content, **0 of 1,766 unrelated pairs bl
 
 **Automated checks (2026-12-05):** `npx tsc --noEmit` passes; `npx expo lint` passes; `npm run test:phash` 8/8; `npx expo export --platform android --platform ios` bundles both and compiles to Hermes bytecode. No `console`, `fetch` or other network call in the Image Shield files. Large photos are decoded natively at ≤ 1024 px (`maxWidth`/`maxHeight`) before the 128 px resize. `npx expo-doctor` not run (needs network; the plan notes it was blocked before too).
 
-**Not yet verified:** running on a phone (Hermes at runtime, picker, ImageManipulator output size/orientation, cleanup of cached copies, large-photo memory, light/dark appearance, small screens), and ordinary photos rather than wallpapers.
+**On-device (2026-12-05, Hamza, Android, Expo Go):** partly checked; everything Hamza tried passed, but not every check was run. Details to be recorded here.
+
+**Not yet verified:** iOS; large-photo memory measured (only "not slow" observed); cleanup of cached copies inspected on disk.
 
 ## Completion brief (given to the owner)
 

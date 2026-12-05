@@ -9,10 +9,11 @@
 |Order|Task|Depends on|Gate|
 |---|---|---|---|
 |001|[App shell and Quick exit](./tasks/001-app-shell-quick-exit.md)|None|Permanent project rules and scaffold configuration reconciled to the approved Expo plan.|
-|002|[SOS and emergency handoff](./tasks/002-sos-emergency-handoff.md)|001|Verified, owner/team-approved Ethiopia emergency information before showing or dialing a number.|
+|002|[SOS, Going out and home-screen widget](./tasks/002-sos-emergency-handoff.md)|001|D26–D41 locked 2026-12-05; police 991 recorded (D38). iOS widget waits for an Apple developer account (D41).|
 |003|[Image Shield](./tasks/003-image-shield.md)|001|Native pixel-decoder spike and fixtures must prove the required match behavior without false-blocking the unrelated image.|
 |004|[Evidence Vault](./tasks/004-evidence-vault.md)|001|Verify backup-exclusion options on iOS/Android and disclose any limitation before storage ships.|
 |005|[Report Helper and support directory](./tasks/005-report-helper-support-directory.md)|001|Use fictional counselor data; verified hotline details are separately gated by 002 readiness.|
+|007|[Consent Shield concept preview](./tasks/007-consent-shield-preview.md)|003|Screens and copy approved by Hamza before code; lowest priority, first to cut (**D45**).|
 |006|[AI companion integration](./tasks/006-ai-companion-integration.md)|001|Blocked on teammate-owned API and UX/safety handoff (**D20**); AI behavior remains teammate-owned.|
 
 Tasks 002–005 can be scheduled independently after 001, subject to their own gates. Task 006 additionally depends on the Help integration boundary being agreed with the AI teammates.

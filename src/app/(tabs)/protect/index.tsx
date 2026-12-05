@@ -4,11 +4,16 @@ import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
 
-const tools = [
+const tools: { title: string; description: string; pill?: string }[] = [
   {
     title: "Image Shield",
     description:
       "Compare images on-device. Sample demo only; it does not block real social platforms.",
+  },
+  {
+    title: "Consent Shield",
+    pill: "Concept preview",
+    description: "Our vision: platforms ask your permission before anyone posts your face.",
   },
   {
     title: "Evidence Vault",
@@ -36,6 +41,11 @@ export default function ProtectScreen() {
             key={tool.title}
             style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
+            {tool.pill && (
+              <Text style={[styles.pill, { backgroundColor: colors.tint, color: colors.accent }]}>
+                {tool.pill}
+              </Text>
+            )}
             <Text style={[styles.cardTitle, { color: colors.text }]}>{tool.title}</Text>
             <Text style={[styles.cardDescription, { color: colors.muted }]}>
               {tool.description}
@@ -52,6 +62,14 @@ export default function ProtectScreen() {
                 fullWidth
                 label="Open Evidence Vault"
                 onPress={() => router.push("/protect/evidence")}
+                variant="secondary"
+              />
+            )}
+            {tool.title === "Consent Shield" && (
+              <ActionButton
+                fullWidth
+                label="See how it would work"
+                onPress={() => router.push("/protect/consent-shield")}
                 variant="secondary"
               />
             )}
@@ -97,6 +115,15 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     padding: 14,
+  },
+  pill: {
+    alignSelf: "flex-start",
+    borderRadius: 999,
+    fontSize: 11,
+    fontWeight: "700",
+    overflow: "hidden",
+    paddingHorizontal: 9,
+    paddingVertical: 3,
   },
   cardTitle: {
     fontSize: 14,

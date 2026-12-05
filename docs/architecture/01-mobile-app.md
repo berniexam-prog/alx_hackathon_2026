@@ -29,7 +29,7 @@ Server hosting for the AI companion and any shared service boundary remain unres
 | Screen navigation and presentation | Mobile app | Presents state; is not authoritative for remote AI behavior |
 | Image selection, perceptual hash, and comparison | Mobile app / device | Image bytes and hash stay on device unless a new owner-approved rule says otherwise |
 | Evidence Vault files and metadata | Mobile app / device; app-private files and a versioned local index proposed | No upload or external sharing by default; backup behavior still requires device verification |
-| SOS action initiation | Mobile app | Collects a phone number transiently for each SOS, requests permissions as needed, and hands off to the user-selected SMS / WhatsApp composer or dialer; does not request address-book access, switch channels silently, or claim delivery (**D8**, **D9**, **D10**) |
+| SOS and Going out | Mobile app | Keeps up to 5 emergency contacts on the device, takes one fresh location fix, hands off to the SMS composer (direct SMS in the Android demo build only), WhatsApp and the 991 dialer, and schedules local check-in reminders; never calls police stations, alerts anyone automatically, or claims delivery (**D26**–**D41**) |
 | Report Helper | Mobile app | TikTok-only editable draft, reviewed and copied by the user; not submitted by SafeCircle (**D21**, **D22**) |
 | AI companion content, crisis logic, and service | Teammate owners | Mobile app consumes an agreed contract; never owns or embeds provider secrets |
 | Counselor demo data | Mobile app mock data | Not a real booking service |
@@ -47,7 +47,7 @@ Known source rules:
 - Secrets are server-side only.
 - If SOS location is included, the approved destination is a Google Maps URL; the preview must disclose that Google receives coordinates when the link is opened (**D24**).
 
-Potential local data includes image hashes, evidence files and metadata, and user settings. Evidence is retained until user deletion and excluded from OS/cloud backups where possible (**D16**, **D17**). Emergency-contact details are transient and are not saved (**D8**, **D9**). Exact storage protection and platform backup behavior require technical verification. Do not store a selected image in an analytics or crash-report payload.
+Potential local data includes image hashes, evidence files and metadata, and user settings. Evidence is retained until user deletion and excluded from OS/cloud backups where possible (**D16**, **D17**). Up to 5 emergency contacts (name + number) are saved in app-private storage and never uploaded (**D26**). Exact storage protection and platform backup behavior require technical verification. Do not store a selected image in an analytics or crash-report payload.
 
 ## 5. Lifecycle and states
 
@@ -81,8 +81,9 @@ Owned by the other team. Their agreed API and UX/safety handoff is a prerequisit
 
 ## 6. Cross-domain workflows
 
-1. **SOS location share:** the user types a trusted contact's phone number for each SOS; SafeCircle does not request contacts access or save the number (**D8**, **D9**). The user chooses SMS or WhatsApp; SafeCircle prepares only that composer's message and does not switch channels silently (**D10**). A separate per-SOS location choice is off by default; if selected, the app obtains one location snapshot and previews it before handoff (**D11**, **D12**). The preview and message use a Google Maps URL and disclose that Google receives coordinates when the link is opened (**D24**). The user reviews the approved editable text in the chosen composer before sending (**D13**). If opted-in location fails, it shows the approved notice and continues with the no-location message without using stale coordinates (**D14**, **D15**).
-2. **Emergency call:** mobile app opens a dialer using the country-approved number. The user initiates the call; SafeCircle does not claim that a call was placed or answered.
+1. **SOS:** triggered in the app by a tap and the "Send SOS?" confirmation (**D44**), or by the home-screen widget's 5-second countdown (**D27**, **D33**). The app takes one fresh location fix and opens the SMS composer to all saved contacts with the D35 message and a Google Maps link (**D28**, **D29**, **D24**); the Android demo build sends directly (**D30**). Location failure uses the D15 notice and the no-location message (**D14**, **D15**).
+2. **Emergency call:** the app then opens the dialer with 991; the user initiates the call. SafeCircle does not claim that a call was placed or answered (**D31**, **D38**).
+3. **Going out:** one location message to chosen contacts, then local check-in reminders; nobody is alerted automatically (**D34**, **D39**).
 3. **Image Shield:** selected device image → local hash → local comparison → result banner. No image bytes leave the device.
 4. **AI companion:** mobile app → teammate-owned server boundary → companion response. The teammate handoff is required before integration design; no endpoint, payload, prompt, or crisis behavior is assumed (**D20**).
 5. **Quick exit:** from any destination, switch to a plain neutral background without deleting data; the OS app switcher may still expose the app (**D5**, **D6**). Long-press returns to the app with no visible button (**D7**).
@@ -123,7 +124,7 @@ No server-side user history or audit store is defined. Local data and file reten
 
 ## 12. Dependencies and implementation checks
 
-- Research authoritative Ethiopia-specific emergency numbers and hotlines, then obtain owner/team approval before showing them in the app.
+- Research authoritative Ethiopia-specific emergency numbers and hotlines, then obtain owner/team approval before showing them in the app. Police 991 is recorded (**D38**).
 - Teammates must provide the AI companion API and UX/safety handoff before mobile AI integration is designed or built (**D20**).
 - Choose and verify native persistence and OS-backup configuration against the locked Evidence Vault rules (**D16**, **D17**); disclose any platform limitation.
 - If an SOS channel or the dialer is unavailable, show an error and let the user choose another channel explicitly; do not silently switch.
