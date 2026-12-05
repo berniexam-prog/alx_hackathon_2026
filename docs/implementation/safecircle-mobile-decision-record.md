@@ -60,6 +60,7 @@ Hamza replanned SOS on 2026-12-05; the team agreed and Hamza locked D26–D41 th
 |D43|If Going out can't get her location, the message is "I'm heading to [note]. My location isn't available. I'll check in by [time]." Chosen by Hamza; completes D35.|2026-12-05|LOCKED|
 |D44|In the app, SOS is a tap followed by a confirmation screen instead of a 2-second hold: "Send SOS?" / "Your emergency contacts will get a message with your location. Then your phone will open 991." with "Send SOS" and "Cancel" (with no saved contacts: "You have no emergency contacts saved. Your phone will open 991."). The location fix starts when the confirmation opens. Supersedes the in-app part of D27; the widget countdown is unchanged. Approved by Hamza.|2026-12-05|LOCKED|
 |D45|Image Shield stays the working, photo-fingerprint feature for the demo. The team's larger idea, platform-level protection of the person (verify with live video at signup, then every upload showing that person's face is checked against their permission: allow, block or ask), is shown only as a clearly labelled concept preview and as the pitch's roadmap. The app does not detect or recognise faces or store biometric data; results in the preview are simulated. The preview does not use the camera (Hamza, 2026-12-05). Team agreed (reported by Hamza).|2026-12-05|LOCKED|
+|D53|The hackathon organisers prefer a website they can open (and ideally print) over an installed app. The same Expo app is also exported as a website (Expo Web), alongside the native builds. Device-local rules still apply in the browser: storage stays in that browser (localStorage, IndexedDB), Image Shield images never leave it. On the web, Going out reminders are not available, the widget does not exist, the iPhone contact picker is hidden, and SOS hands off through sms:/tel: links (useful on a phone browser, limited on a laptop). Supersedes D3 for the web build (Hamza, 2026-12-05). Team agreed (reported by Hamza).|2026-12-05|LOCKED|
 
 ## Deferred to later phases
 
@@ -82,4 +83,4 @@ Hamza replanned SOS on 2026-12-05; the team agreed and Hamza locked D26–D41 th
 
 ## Superseding decisions
 
-D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D11, D13, D14, D15 and D24 remain in force.
+D53 supersedes D3 (web build added). D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D11, D13, D14, D15 and D24 remain in force.

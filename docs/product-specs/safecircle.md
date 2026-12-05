@@ -1,7 +1,7 @@
 # SafeCircle — mobile product spec (draft)
 
 **Status:** APPROVED MOBILE PLAN; task-specific implementation readiness gates remain.
-**Planning scope:** Expo mobile app is the primary deliverable (**D1**). It targets native iOS and Android only; Expo Web is out of scope (**D3**). The demo targets Ethiopia for emergency numbers, hotlines, and jurisdiction-specific wording (**D4**). The AI companion remains in the overall app scope and is owned by the other team members (**D2**).
+**Planning scope:** Expo mobile app is the primary deliverable (**D1**). It targets native iOS and Android, and is also exported as a website for the hackathon judges (**D53**, superseding **D3** for the web build). The demo targets Ethiopia for emergency numbers, hotlines, and jurisdiction-specific wording (**D4**). The AI companion remains in the overall app scope and is owned by the other team members (**D2**).
 **Source:** `docs/source/safecircle-project-plan.docx`, the previous website product spec, and the owner's decisions in the planning session on 2026-12-04.
 
 ## Purpose and users
@@ -142,7 +142,6 @@ Use the platform system font, support light and dark appearance, preserve clear 
 ## Out of scope
 
 - Website as the primary user-facing deliverable.
-- Expo Web / browser as a supported product platform.
 - Tracking people by phone number or surveillance of third parties.
 - Real social-platform upload blocking or moderation integration.
 - Silent SMS sending or silent emergency calls. _Exception (**D30**): direct SOS SMS in the Android demo build only._
