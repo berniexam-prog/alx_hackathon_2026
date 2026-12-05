@@ -5,6 +5,17 @@
 
 > **Self-contained:** a fresh session must be able to build this task from this file and the sources above, with no chat history.
 
+## Start here (new session)
+
+1. `git fetch` and confirm local `main` matches `origin/main` and no feature PR is still open. If not, stop and tell Hamza; building waits for an up-to-date `main`.
+2. Check out `feat/support-directory` (it holds only this plan) and merge `origin/main` into it.
+3. Read `CLAUDE.md`, this file, and D19, D38, D44, D46–D52 in the decision record. Read the current `src/app/(tabs)/help/`, `src/app/(tabs)/index.tsx`, `src/data/counselors.ts` and `src/lib/handoff.ts`.
+4. Re-open every source in "Candidate entries" and note today's date as the checked date. Drop any entry whose source no longer supports it.
+5. **Stop for approval:** show Hamza the final entry list and the copy under "Proposed screens and copy", and record the approval here. No code before this.
+6. Build per "Technical plan", verify per "How to verify", fill in "Verification log", then commit and push the branch. Opening a PR needs Hamza's go-ahead (CLAUDE.md §10).
+
+Team notice: tell the team about D46–D52 (they amend the team-agreed D19) before the PR.
+
 ## Why
 
 Help → "Speak with a counselor" shows two fictional listings with no contact details. A woman who needs help after online violence gets nothing she can act on. D46 turns it into a directory of real Ethiopian services she can call or visit. Every number must come from an official source (D47), because a wrong or dead number in a crisis does harm. The closed Setaweet Alegnta line (6388), still listed in older articles, is the example.
