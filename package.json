@@ -13,6 +13,8 @@
     "expo-font": "~58.0.12",
     "expo-glass-effect": "~58.0.6",
     "expo-image": "~58.0.19",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
     "expo-linking": "~58.0.17",
     "expo-location": "~58.0.24",
     "expo-notifications": "~58.1.11",
@@ -23,6 +25,7 @@
     "expo-symbols": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
+    "jpeg-js": "^0.4.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -46,6 +49,7 @@
     "ios": "expo start --ios",
     "lint": "expo lint",
     "test:report-helper": "tsc --ignoreConfig src/lib/reportHelper.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/reportHelper.test.cjs",
+    "test:phash": "tsc --ignoreConfig src/lib/phash.ts src/lib/imageDecode.ts --strict --target ES2020 --module commonjs --esModuleInterop --skipLibCheck --outDir .test-build && node --test tests/phash.test.cjs",
     "test:sos": "tsc --ignoreConfig src/lib/sos.ts src/lib/goingOut.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/sos.test.cjs tests/goingOut.test.cjs"
   },
   "private": true
