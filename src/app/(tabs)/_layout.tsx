@@ -1,4 +1,5 @@
 import { NativeTabs } from "expo-router/native-tabs";
+import { Platform } from "react-native";
 import { useApp } from "@/components/AppProvider";
 
 export default function TabsLayout() {
@@ -13,6 +14,8 @@ export default function TabsLayout() {
         selected: { color: colors.accent },
       }}
       rippleColor={colors.tint}
+      // Web only (D53): the default active-tab pill is dark grey, unreadable with the accent label.
+      indicatorColor={Platform.OS === "web" ? colors.tint : undefined}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon

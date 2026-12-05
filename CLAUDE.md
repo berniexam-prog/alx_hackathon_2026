@@ -27,7 +27,7 @@ If a missing decision would change behaviour, what users see, what the AI says, 
 
 ## 3. Architecture
 
-- Expo SDK 58 + React Native + Expo Router. Native iOS and Android only; Expo Web is out of scope.
+- Expo SDK 58 + React Native + Expo Router. Native iOS and Android, plus a website exported from the same app for the judges (**D53**): web versions of native-only modules live in `*.web.ts` files.
 - Route screens live in `src/app/`; shared UI and device logic live outside it. See the approved mobile architecture and task plan.
 - No remote application database or account system. Device-only features use namespaced app-private storage as approved in the technical decisions.
 - Don't add features outside the spec, and don't cut a must-ship feature (Image Shield, SOS, AI chat) without asking.
@@ -64,7 +64,7 @@ Follow the design system in the spec and approved mobile mockup (colors, type, s
 
 ## 10. Shipping
 
-Native iOS and Android builds only. Use Expo/EAS build and submit services only after owner/team approval; do not change accounts, signing, environment variables, or release settings without a go-ahead.
+Native iOS and Android builds, and the web export (`npx expo export -p web`, **D53**). Use Expo/EAS build and submit services only after owner/team approval; do not change accounts, signing, environment variables, or release settings without a go-ahead.
 
 1. **Branch** per feature (`feat/sos`, `feat/image-shield`, …); never commit to `main`. _(Claude may.)_
 2. **Implement and check** per §7 and §9. _(Claude may.)_
