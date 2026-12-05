@@ -13,6 +13,7 @@
 |003|[Image Shield](./tasks/003-image-shield.md)|001|Native pixel-decoder spike and fixtures must prove the required match behavior without false-blocking the unrelated image.|
 |004|[Evidence Vault](./tasks/004-evidence-vault.md)|001|Verify backup-exclusion options on iOS/Android and disclose any limitation before storage ships.|
 |005|[Report Helper and support directory](./tasks/005-report-helper-support-directory.md)|001|Use fictional counselor data; verified hotline details are separately gated by 002 readiness.|
+|007|[Consent Shield concept preview](./tasks/007-consent-shield-preview.md)|003|Screens and copy approved by Hamza before code; lowest priority, first to cut (**D26**).|
 |006|[AI companion integration](./tasks/006-ai-companion-integration.md)|001|Blocked on teammate-owned API and UX/safety handoff (**D20**); AI behavior remains teammate-owned.|
 
 Tasks 002–005 can be scheduled independently after 001, subject to their own gates. Task 006 additionally depends on the Help integration boundary being agreed with the AI teammates.

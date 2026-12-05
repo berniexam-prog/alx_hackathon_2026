@@ -33,6 +33,7 @@
 |D23|Report Helper keeps the content link and reason only while its screen is open and clears them when the user leaves. Copying is user-initiated and sends the text to the OS clipboard.|2026-12-04|LOCKED|
 |D24|When the user opts in to SOS location sharing, use a Google Maps URL in the preview and message. The user accepts that Google receives the coordinates when the link is opened.|2026-12-04|LOCKED|
 |D25|The generated Report Helper draft is editable inside SafeCircle before the user explicitly copies it. This follows D22 and supersedes the read-only preview in the original clickable mockup.|2026-12-04|LOCKED|
+|D26|Image Shield stays the working, photo-fingerprint feature for the demo. The team's larger idea, platform-level protection of the person (verify with live video at signup, then every upload showing that person's face is checked against their permission: allow, block or ask), is shown only as a clearly labelled concept preview and as the pitch's roadmap. The app does not detect or recognise faces or store biometric data; results in the preview are simulated. Whether the preview opens the camera is decided in Task 007. Team agreed (reported by Hamza).|2026-12-05|LOCKED|
 
 ## Deferred to later phases
 
