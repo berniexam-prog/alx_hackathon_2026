@@ -4,7 +4,7 @@ import { useApp } from "@/components/AppProvider";
 type ActionButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "danger" | "safe";
   fullWidth?: boolean;
   disabled?: boolean;
   accessibilityHint?: string;
@@ -19,7 +19,12 @@ export function ActionButton({
   accessibilityHint,
 }: ActionButtonProps) {
   const { colors } = useApp();
-  const isPrimary = variant === "primary";
+  const palette = {
+    primary: { background: colors.accent, border: colors.accent, text: "#FFFFFF" },
+    secondary: { background: colors.surface, border: colors.border, text: colors.text },
+    danger: { background: colors.danger, border: colors.danger, text: "#FFFFFF" },
+    safe: { background: colors.surface, border: colors.safe, text: colors.safe },
+  }[variant];
 
   return (
     <Pressable
@@ -31,14 +36,11 @@ export function ActionButton({
       style={[
         styles.button,
         fullWidth && styles.fullWidth,
-        {
-          backgroundColor: isPrimary ? colors.accent : colors.surface,
-          borderColor: isPrimary ? colors.accent : colors.border,
-        },
+        { backgroundColor: palette.background, borderColor: palette.border },
         disabled && styles.disabled,
       ]}
     >
-      <Text style={[styles.label, { color: isPrimary ? "#FFFFFF" : colors.text }]}>
+      <Text style={[styles.label, { color: palette.text }]}>
         {label}
       </Text>
     </Pressable>

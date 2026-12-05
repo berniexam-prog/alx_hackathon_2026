@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
+import { MAX_SOS_CONTACTS, POLICE_NUMBER } from "@/lib/sos";
 
 export default function HelpScreen() {
   const { colors } = useApp();
@@ -46,12 +47,24 @@ export default function HelpScreen() {
             Ethiopia support information
           </Text>
           <Text style={[styles.cardDescription, { color: colors.muted }]}>
-            Verified hotline and emergency details are not yet approved. No numbers are shown.
+            Police: {POLICE_NUMBER}. Other hotline details are not yet verified, so they are not shown.
           </Text>
           <ActionButton
             fullWidth
             label="Emergency call options"
             onPress={() => router.push("/help/emergency")}
+            variant="secondary"
+          />
+        </View>
+        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>SOS emergency contacts</Text>
+          <Text style={[styles.cardDescription, { color: colors.muted }]}>
+            Choose up to {MAX_SOS_CONTACTS} people who get your SOS message. Saved only on this phone.
+          </Text>
+          <ActionButton
+            fullWidth
+            label="Set up emergency contacts"
+            onPress={() => router.push("/sos-contacts")}
             variant="secondary"
           />
         </View>

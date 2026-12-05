@@ -1,34 +1,66 @@
-import { StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Linking, StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
+import { SosHoldButton } from "@/components/SosHoldButton";
 import { useApp } from "@/components/AppProvider";
-import { router } from "expo-router";
+import { POLICE_NEAR_YOU_URL, POLICE_NUMBER, policeDialUrl } from "@/lib/sos";
 
 export default function EmergencyInfoScreen() {
   const { colors } = useApp();
+  const [error, setError] = useState<string | null>(null);
+
+  const open = (url: string, failure: string) => async () => {
+    setError(null);
+    try {
+      await Linking.openURL(url);
+    } catch {
+      setError(failure);
+    }
+  };
 
   return (
     <ScreenShell>
       <Text style={[styles.eyebrow, { color: colors.accent }]}>Help / Emergency</Text>
       <Text style={[styles.title, { color: colors.text }]}>Immediate help</Text>
       <Text style={[styles.intro, { color: colors.muted }]}>
-        The emergency number and hotline have not been verified for this demo yet.
+        Hold the button to alert your emergency contacts, or call the police.
       </Text>
-      <View style={[styles.warning, { backgroundColor: colors.surface, borderColor: colors.danger }]}>
-        <Text style={[styles.warningTitle, { color: colors.text }]}>
-          Number not available in this draft.
+      <View style={styles.stack}>
+        <SosHoldButton label="Get help now" />
+        <ActionButton
+          fullWidth
+          label={`Call police (${POLICE_NUMBER})`}
+          onPress={open(policeDialUrl(), `We couldn’t open the phone dialer. Dial ${POLICE_NUMBER} yourself.`)}
+          variant="danger"
+        />
+        <ActionButton
+          fullWidth
+          label="Police near you"
+          accessibilityHint="Opens Google Maps to show police stations near you."
+          onPress={open(POLICE_NEAR_YOU_URL, "We couldn’t open Google Maps.")}
+          variant="secondary"
+        />
+        <ActionButton
+          fullWidth
+          label="Emergency contacts"
+          onPress={() => router.push("/sos-contacts")}
+          variant="secondary"
+        />
+      </View>
+      {error && (
+        <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>
+          {error}
         </Text>
-        <Text style={[styles.warningDescription, { color: colors.muted }]}>
-          SafeCircle will not show an unverified number. Ask the team to confirm an authoritative
-          Ethiopia-specific source.
+      )}
+      <View style={[styles.note, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.noteText, { color: colors.muted }]}>
+          Other hotline numbers have not been verified for this demo yet, so they are not shown.
         </Text>
       </View>
       <View style={styles.backButton}>
-        <ActionButton
-          label="Back to Help"
-          onPress={() => router.replace("/help")}
-          variant="secondary"
-        />
+        <ActionButton label="Back to Help" onPress={() => router.replace("/help")} variant="secondary" />
       </View>
     </ScreenShell>
   );
@@ -53,19 +85,23 @@ const styles = StyleSheet.create({
     marginBottom: 18,
     marginTop: 7,
   },
-  warning: {
+  stack: {
+    gap: 9,
+  },
+  error: {
+    fontSize: 13,
+    fontWeight: "600",
+    marginTop: 10,
+  },
+  note: {
     borderRadius: 13,
     borderWidth: 1,
+    marginTop: 16,
     padding: 14,
   },
-  warningTitle: {
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  warningDescription: {
+  noteText: {
     fontSize: 13,
     lineHeight: 19,
-    marginTop: 5,
   },
   backButton: {
     marginTop: 12,

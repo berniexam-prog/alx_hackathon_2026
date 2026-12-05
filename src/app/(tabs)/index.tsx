@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
+import { SosHoldButton } from "@/components/SosHoldButton";
 
 const tools = [
   {
@@ -40,19 +41,15 @@ export default function HomeScreen() {
           Tools for protecting yourself, getting help, and keeping evidence close.
         </Text>
         <View style={styles.buttonRow}>
+          <View style={styles.fullRow}>
+            <SosHoldButton label="Get help now" />
+          </View>
           <Pressable
             accessibilityRole="button"
             onPress={() => router.navigate("/protect")}
-            style={[styles.button, { backgroundColor: colors.accent, borderColor: colors.accent }]}
-          >
-            <Text style={styles.primaryButtonText}>Explore tools</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.navigate("/help")}
             style={[styles.button, { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
-            <Text style={[styles.secondaryButtonText, { color: colors.text }]}>Find support</Text>
+            <Text style={[styles.secondaryButtonText, { color: colors.text }]}>Explore tools</Text>
           </Pressable>
         </View>
       </View>
@@ -128,6 +125,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     marginTop: 8,
   },
+  fullRow: {
+    width: "100%",
+  },
   buttonRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -141,11 +141,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     minHeight: 44,
     paddingHorizontal: 14,
-  },
-  primaryButtonText: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "700",
   },
   secondaryButtonText: {
     fontSize: 13,

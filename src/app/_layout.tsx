@@ -29,6 +29,8 @@ function RootNavigator() {
           }}
         >
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="sos" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="sos-contacts" />
         </Stack>
       </View>
       {isQuickExitVisible && <QuickExitOverlay onReturn={leaveQuickExit} />}
