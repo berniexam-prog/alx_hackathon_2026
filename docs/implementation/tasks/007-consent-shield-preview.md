@@ -1,11 +1,11 @@
 # 007 — Consent Shield concept preview
 
 **Status:** BUILT; partly checked on Android (2026-12-05), full device check pending — screens and copy approved. Branch `feat/consent-preview` (based on `feat/image-shield`).
-**Sources:** [decision record](../safecircle-mobile-decision-record.md) **D44**, [task 003](./003-image-shield.md), [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen is not in it).
+**Sources:** [decision record](../safecircle-mobile-decision-record.md) **D45**, [task 003](./003-image-shield.md), [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen is not in it).
 
 ## Why
 
-The team's real idea is bigger than Image Shield: social platforms protect the *person*, not one photo. At signup you verify with live video; afterwards, every upload that shows your face is checked against your permission (allow, block or ask you). That needs face recognition and platform partnerships, so it is not buildable or appropriate for the demo. D44: show it as a clearly labelled, simulated concept preview, next to the working Image Shield, and as the pitch's roadmap.
+The team's real idea is bigger than Image Shield: social platforms protect the *person*, not one photo. At signup you verify with live video; afterwards, every upload that shows your face is checked against your permission (allow, block or ask you). That needs face recognition and platform partnerships, so it is not buildable or appropriate for the demo. D45: show it as a clearly labelled, simulated concept preview, next to the working Image Shield, and as the pitch's roadmap.
 
 > **Self-contained:** a fresh session must be able to build this task from this file and the sources below, with no chat history.
 
@@ -13,7 +13,7 @@ The team's real idea is bigger than Image Shield: social platforms protect the *
 
 |#|Decision|Date|
 |---|---|---|
-|1|Concept preview only: no face detection or recognition, no biometric data, every result simulated and labelled as such (D44).|2026-12-05|
+|1|Concept preview only: no face detection or recognition, no biometric data, every result simulated and labelled as such (D45).|2026-12-05|
 |2|Lowest priority: first thing to cut if time is short. SOS and the AI chat come first.|2026-12-05|
 |3|No camera: Step 1 shows a still illustration and a simulated progress line. No camera permission, no `expo-camera` (Hamza, Question 1 = a).|2026-12-05|
 
