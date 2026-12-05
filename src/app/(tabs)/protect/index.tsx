@@ -40,6 +40,13 @@ export default function ProtectScreen() {
             <Text style={[styles.cardDescription, { color: colors.muted }]}>
               {tool.description}
             </Text>
+            {tool.title === "Image Shield" && (
+              <ActionButton
+                fullWidth
+                label="Open Image Shield"
+                onPress={() => router.push("/protect/image-shield")}
+              />
+            )}
             {tool.title === "Report Helper" && (
               <ActionButton
                 fullWidth
