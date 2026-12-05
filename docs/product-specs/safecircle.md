@@ -17,7 +17,7 @@ The expected user is a person seeking prevention, incident-response, or recovery
 | Prevent | Image Shield | Must ship; image processing stays on-device |
 | Prevent | Evidence Vault | Initial demo feature; on-device until user deletion (**D16**), backups excluded where possible (**D17**); PDF export deferred (**D18**) |
 | Prevent | Report Helper | Initial demo supports TikTok only (**D21**) and prepares a reviewed/copied draft (**D22**) |
-| Respond | SOS and emergency-call shortcut | Must ship; requires country-specific emergency information |
+| Respond | SOS (saved contacts, location SMS, police dialer, home-screen widget) and Going out check-in | Must ship (**D26**–**D41**) |
 | Respond | Quick exit | Required; immediately replaces the current view with a neutral, content-free screen (**D5**) |
 | Recover | AI support companion | Must ship in the overall product; owned by the other team members. This plan covers only the app integration boundary, not the companion's content, behavior, or implementation |
 | Recover | Counselors and hotline | Counselor mock listings and verified Ethiopia-specific hotline information |
@@ -34,7 +34,7 @@ Approved information architecture from the Phase 5 clickable mockup; not a new b
 - **Home:** SafeCircle introduction, shortcuts to Protect and Help, persistent access to SOS.
 - **Protect:** Image Shield, Evidence Vault, and Report Helper.
 - **Help:** AI companion entry point (teammate-owned), counselor mock listings, and hotline information.
-- **Global:** SOS access and Quick exit, available from every app destination.
+- **Global:** SOS access and Quick exit, available from every app destination, plus a neutral home-screen widget that opens SOS (**D33**, **D41**).
 
 The approved mockup uses three primary destinations because Anonymous Community is excluded from the initial demo (**D19**). The precise navigation control, labels, and Quick exit placement are set by the approved mockup.
 
@@ -50,16 +50,23 @@ The approved mockup uses three primary destinations because Anonymous Community 
 
 ### SOS
 
-1. The user opens the SOS dialog from any destination.
-2. The user types the trusted contact's phone number for this SOS. SafeCircle does not request contacts access or save the number (**D8**, **D9**).
-3. The dialog offers location sharing with that contact and a direct emergency-call shortcut.
-4. The user chooses SMS or WhatsApp; SafeCircle prepares only the selected app's composer and does not silently switch channels (**D10**).
-5. Each SOS has a separate **Include my current location** choice, off by default. If selected, SafeCircle requests OS location permission, takes one snapshot, and previews it before opening the selected messaging app (**D11**, **D12**). The preview discloses that the Google Maps link shares coordinates with Google when opened (**D24**).
-6. SafeCircle prepares an editable message: **“I need help. Please contact me.”** without location, or **“I need help. My current location: [Google Maps link]”** with location (**D13**, **D24**).
-7. A user action opens the selected messaging composer or phone dialer; the user reviews and sends the message there. SafeCircle does not silently send a message or place a call.
-8. The user can dismiss the dialog without taking either action.
+**Setup.** In SOS setup the user saves up to 5 emergency contacts (name + phone number), typed or chosen with the phone's contact picker. They stay on the device only (**D26**). Location permission is requested here (**D28**). A guided page explains how to turn on the phone's own Emergency SOS (**D36**).
 
-If opted-in location is denied, unavailable, or times out, SafeCircle will show **“We couldn’t add your location. You can continue without it.”** with a **“Continue without location”** button, then continue with the no-location message. It will never reuse a stale location or imply that location was shared (**D14**, **D15**). The emergency number and OS permission-denied guidance are open decisions. A website cannot silently auto-call emergency services; native app behavior and platform support must be verified before promising more.
+**Triggering SOS.**
+1. In the app: press and hold the global SOS button for 2 seconds. From the home screen: tap the neutral-looking SafeCircle widget (Android for the demo; iOS once an Apple developer account exists, **D41**), which opens a 5-second countdown with a large **Cancel** button (**D27**, **D33**).
+2. While the hold or countdown runs, SafeCircle takes one fresh location fix (**D28**, **D11**).
+3. SafeCircle opens the SMS composer addressed to all saved contacts with **"I need help. My current location: [Google Maps link]"**; the user taps Send (**D29**, **D35**). In the Android demo build, the SMS is sent directly (**D30**). If location fails, the D15 notice appears and the no-location message **"I need help. Please contact me."** is used (**D14**, **D15**).
+4. SafeCircle then opens the phone dialer with the national police number **991** filled in; the user presses Call (**D31**, **D38**).
+5. A help screen offers **Police near you** (Google Maps search for police near her), **Call police (991)**, **Send on WhatsApp** per contact, and **I'm safe now**, which prepares **"I'm safe now. Thank you."** for all saved contacts (**D32**, **D35**).
+
+SafeCircle never places a call itself, never alerts or calls police stations automatically (**D37**), and never claims a message was delivered. With no saved contacts, SOS goes straight to step 4/5 and offers setup.
+
+### Going out
+
+1. Before a risky trip or a late journey, the user opens **Going out**, picks contacts, writes a short destination note, and sets a check-in time.
+2. SafeCircle takes one location fix and prepares **"I'm heading to [note]. My location: [Google Maps link]. I'll check in by [time]."** for those contacts; she sends it (**D34**, **D35**).
+3. At the check-in time a local notification asks her to check in. It is neutral by default ("Reminder" / "Tap to check in."); a setting switches to "Are you safe?" / "You planned to check in by [time]." (**D39**). **I'm safe** prepares the all-clear message; **Get help** opens SOS. If she doesn't respond, she is reminded again; nobody is alerted automatically.
+4. A button opens WhatsApp so she can start its live location sharing herself.
 
 ### Quick exit
 
@@ -106,7 +113,7 @@ Anonymous Community is excluded from the initial mobile demo (**D19**). A later 
 
 | Situation | Required behavior |
 |---|---|
-| User opts in but location is denied, unavailable, or times out | Show “We couldn’t add your location. You can continue without it.” and the “Continue without location” action; continue with the no-location message and never reuse stale location or imply that location was shared (**D14**, **D15**). |
+| SOS or Going out location is denied, unavailable, or times out | Show “We couldn’t add your location. You can continue without it.” and the “Continue without location” action; continue with the no-location message and never reuse stale location or imply that location was shared (**D14**, **D15**). |
 | SMS / WhatsApp / dialer is unavailable | Show an understandable failure state and retain the user's ability to dismiss the SOS flow. Exact fallback is open. |
 | No network | Keep device-only Image Shield usable. Network-dependent AI behavior must show its actual unavailable state; do not fabricate a response. |
 | Image processing fails | Explain that matching did not complete; do not display a blocked / allowed result. |
@@ -138,7 +145,8 @@ Use the platform system font, support light and dark appearance, preserve clear 
 - Expo Web / browser as a supported product platform.
 - Tracking people by phone number or surveillance of third parties.
 - Real social-platform upload blocking or moderation integration.
-- Silent SMS sending or silent emergency calls.
+- Silent SMS sending or silent emergency calls. _Exception (**D30**): direct SOS SMS in the Android demo build only._
+- Automatically alerting or calling police stations (**D37**).
 - AI companion design / implementation in this plan; teammates own that work.
 - Anonymous Community in the initial mobile demo (**D19**).
 - Message Shield and Awareness / Learn modules for this build.
@@ -146,7 +154,7 @@ Use the platform system font, support light and dark appearance, preserve clear 
 
 ## Pre-build safety dependency
 
-The app must not show unverified emergency or hotline details. Research authoritative Ethiopia-specific sources and obtain owner/team approval for the exact numbers and labels before implementation.
+The app must not show unverified emergency or hotline details. Research authoritative Ethiopia-specific sources and obtain owner/team approval for the exact numbers and labels before implementation. The national police number is recorded as 991 (**D38**); hotline details remain pending.
 
 ## Mockup review
 
