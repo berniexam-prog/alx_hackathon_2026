@@ -21,6 +21,11 @@ const tools = [
     route: "/protect/report",
   },
   {
+    title: "Going out",
+    description: "Tell contacts your plans",
+    route: "/going-out",
+  },
+  {
     title: "Find support",
     description: "Counselors and hotline",
     route: "/help",
@@ -68,7 +73,9 @@ export default function HomeScreen() {
                       ? "EV"
                       : tool.title === "Report Helper"
                         ? "RH"
-                        : "?"}
+                        : tool.title === "Going out"
+                          ? "GO"
+                          : "?"}
                 </Text>
               </View>
               <Text style={[styles.cardTitle, { color: colors.text }]}>{tool.title}</Text>

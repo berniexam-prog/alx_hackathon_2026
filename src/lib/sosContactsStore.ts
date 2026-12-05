@@ -1,46 +1,24 @@
-// Saved SOS contacts (D26): one small versioned JSON file in app-private storage, namespaced
-// under "safecircle". Never uploaded or logged. Writes are serialized and atomic (temp + move).
-import { Directory, File, Paths } from "expo-file-system";
+// Saved SOS contacts (D26): one small versioned JSON file in app-private storage. Never uploaded
+// or logged. An unreadable file is never overwritten silently (TD6).
+import { Directory, Paths } from "expo-file-system";
+import { deleteStoreFile, readStoreFile, writeStoreFile } from "@/lib/localStore";
 import { parseContactsFile, serializeContacts, type SosContact } from "@/lib/sos";
 
 const FILE_NAME = "sos-contacts.json";
 
-function storageDirectory() {
-  return new Directory(Paths.document, "safecircle");
-}
-
 export async function loadSosContacts(): Promise<SosContact[]> {
-  const file = new File(storageDirectory(), FILE_NAME);
-  if (!file.exists) return [];
-  // Parse errors propagate: the caller shows an error and must not overwrite the file silently.
-  return parseContactsFile(await file.text());
+  const text = await readStoreFile(FILE_NAME);
+  // Parse errors propagate: the caller shows an error and must not overwrite the file.
+  return text === null ? [] : parseContactsFile(text);
 }
-
-let writeQueue: Promise<void> = Promise.resolve();
 
 export function saveSosContacts(contacts: readonly SosContact[]): Promise<void> {
-  const run = writeQueue.then(async () => {
-    const directory = storageDirectory();
-    directory.create({ intermediates: true, idempotent: true });
-    const temp = new File(directory, `${FILE_NAME}.tmp`);
-    if (temp.exists) temp.delete();
-    temp.create();
-    await temp.write(serializeContacts(contacts));
-    temp.moveSync(new File(directory, FILE_NAME), { overwrite: true });
-  });
-  // Keep the queue alive after a failure; the caller still receives the error.
-  writeQueue = run.catch(() => undefined);
-  return run;
+  return writeStoreFile(FILE_NAME, serializeContacts(contacts));
 }
 
 /** Explicit, user-confirmed reset used only when the saved file can't be read. */
 export function deleteSosContactsFile(): Promise<void> {
-  const run = writeQueue.then(() => {
-    const file = new File(storageDirectory(), FILE_NAME);
-    if (file.exists) file.delete();
-  });
-  writeQueue = run.catch(() => undefined);
-  return run;
+  return deleteStoreFile(FILE_NAME);
 }
 
 export function newContactId(): string {
@@ -49,7 +27,7 @@ export function newContactId(): string {
 
 /**
  * The iOS contact picker can copy the chosen contact's photo into the app cache.
- * Remove it straight away so no third-party data stays on the device.
+ * Remove it straight away so no third-party data stays on the device (TD9).
  */
 export function clearPickerCache(): void {
   try {

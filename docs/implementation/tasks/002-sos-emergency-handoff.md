@@ -1,6 +1,6 @@
 # 002 — SOS, Going out and home-screen widget
 
-**Status:** READY TO BUILD (2026-12-05) — D26–D41 locked by Hamza with team agreement. Branch `feat/sos` (based on `feat/report-helper-support`), PR #1. No code yet.
+**Status:** READY TO BUILD (2026-12-05) — D26–D41 locked by Hamza with team agreement. Branch `feat/sos` (based on `feat/report-helper-support`), PR #1. Slices A, B and C built; D and E waiting for approvals (see Progress).
 **Visual baseline:** design system + [mobile mockup](../../mockups/safecircle-mobile-mockup.html) components; the new screens are approved by Hamza from screenshots (D40).
 **Sources:** [product spec](../../product-specs/safecircle.md) §SOS and §Going out, [decision record](../safecircle-mobile-decision-record.md) D11, D13–D15, D24, D26–D41, [technical design](../safecircle-mobile-technical-design.md).
 
@@ -68,3 +68,16 @@ All five planning questions were answered on 2026-12-05 (D26–D41). Remaining:
 
 1. iOS widget is blocked until an Apple developer account exists (D41).
 2. Android direct SMS (slice D) needs a native module: get Hamza's approval for the chosen library before adding it.
+
+## Progress (2026-12-05)
+
+|Slice|State|Verified so far|
+|---|---|---|
+|A — Core SOS|Built: `src/app/sos.tsx`, `src/app/sos-contacts.tsx`, `src/components/SosHoldButton.tsx`, `src/lib/sos*.ts`, `src/lib/handoff.ts`, `src/lib/localStore.ts`.|Lint, typecheck, Expo Doctor, unit tests (`npm run test:sos`). **Not yet run on a phone.**|
+|B — Going out|Built: `src/app/going-out.tsx`, `src/lib/goingOut*.ts`, `src/lib/checkInNotifications.ts`, `src/components/CheckInResponder.tsx`. Reminders at check-in time and every 10 min for 30 min.|Same as A. **Not yet run on a phone.** The no-location message needs Hamza's approval (open point 3).|
+|C — Emergency SOS guide|Built: `src/app/sos-guide.tsx`, linked from Help → Emergency.|Lint, typecheck. Steps must be checked on a real iPhone and the OnePlus 12R.|
+|D — Android direct SMS|Not started: needs a native module (approval) and a native build.|—|
+|E — Widgets|Not started: needs a widget library (approval) and a native build; Expo Go can't show widgets.|—|
+
+3. Going out without location (D15 fallback) sends "I'm heading to [note]. I'll check in by [time]." D35 only defines the version with location; Hamza to approve this wording.
+4. Device checks for A–C on the OnePlus 12R over USB (Expo Go), then iPhone when available.

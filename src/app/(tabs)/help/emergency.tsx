@@ -48,6 +48,18 @@ export default function EmergencyInfoScreen() {
           onPress={() => router.push("/sos-contacts")}
           variant="secondary"
         />
+        <ActionButton
+          fullWidth
+          label="Going out: tell contacts your plans"
+          onPress={() => router.push("/going-out")}
+          variant="secondary"
+        />
+        <ActionButton
+          fullWidth
+          label="Set up your phone’s Emergency SOS"
+          onPress={() => router.push("/sos-guide")}
+          variant="secondary"
+        />
       </View>
       {error && (
         <Text accessibilityRole="alert" style={[styles.error, { color: colors.danger }]}>

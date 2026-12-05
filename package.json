@@ -15,6 +15,7 @@
     "expo-image": "~58.0.19",
     "expo-linking": "~58.0.17",
     "expo-location": "~58.0.24",
+    "expo-notifications": "~58.1.11",
     "expo-router": "~58.0.34",
     "expo-sms": "~58.0.3",
     "expo-splash-screen": "~58.0.15",
@@ -45,7 +46,7 @@
     "ios": "expo start --ios",
     "lint": "expo lint",
     "test:report-helper": "tsc --ignoreConfig src/lib/reportHelper.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/reportHelper.test.cjs",
-    "test:sos": "tsc --ignoreConfig src/lib/sos.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/sos.test.cjs"
+    "test:sos": "tsc --ignoreConfig src/lib/sos.ts src/lib/goingOut.ts --strict --target ES2020 --module commonjs --outDir .test-build && node --test tests/sos.test.cjs tests/goingOut.test.cjs"
   },
   "private": true
 }

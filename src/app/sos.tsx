@@ -1,7 +1,6 @@
-import * as SMS from "expo-sms";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Linking, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { ActionButton } from "@/components/ActionButton";
 import { ScreenShell } from "@/components/ScreenShell";
 import { useApp } from "@/components/AppProvider";
@@ -18,35 +17,16 @@ import {
   whatsappUrl,
   type SosContact,
 } from "@/lib/sos";
+import { openSms, openUrl, type SmsOutcome } from "@/lib/handoff";
 import { loadSosContacts } from "@/lib/sosContactsStore";
 import type { PendingFix } from "@/lib/sosLocation";
 import { takeFixForSos } from "@/lib/sosSession";
 
 type Phase = "starting" | "locationFailed" | "messaging" | "help";
-type SmsOutcome = "sent" | "cancelled" | "unknown" | "unavailable" | "failed";
 type ContactsState = "loaded" | "none" | "error";
 
 // Everything here is transient: contacts list copy, location-derived message and outcomes live
-// only in this screen's state and are dropped when it closes. Nothing is logged.
-async function openSms(phones: string[], text: string): Promise<SmsOutcome> {
-  try {
-    if (!(await SMS.isAvailableAsync())) return "unavailable";
-    const { result } = await SMS.sendSMSAsync(phones, text);
-    return result;
-  } catch {
-    return "failed";
-  }
-}
-
-async function openUrl(url: string): Promise<boolean> {
-  try {
-    await Linking.openURL(url);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+// only in this screen state and are dropped when it closes. Nothing is logged.
 export default function SosScreen() {
   const { colors } = useApp();
   const [phase, setPhase] = useState<Phase>("starting");
