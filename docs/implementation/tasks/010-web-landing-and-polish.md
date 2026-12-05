@@ -1,6 +1,6 @@
 # 010 — Website front page and app screen polish
 
-**Status:** BUILT, not deployed. Branch `feat/web-landing` (stacked on `feat/web`). Native device check and deploy pending.
+**Status:** LIVE at https://alx-womens-hackathon.expo.app (EAS Hosting, deployed 2026-12-05 with Hamza's go-ahead). Branch `feat/web-landing` (stacked on `feat/web`). Native device check pending; 7711 shown before team agreement was confirmed (D54).
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D53**, **D54**; [technical decisions](../technical-decisions.md) **TD16**; design log `docs/design/web-landing-2026-12-05/`.
 
 ## Why
@@ -30,3 +30,7 @@ The website (task 009) drops judges straight into the app's Home tab. Nothing sa
 - Front page captured at 360, 390, 768 and 1440 px in light and dark; app screens at 390 and 1440. Amharic (ምሽጓ) renders.
 - **Not yet checked:** native iOS/Android after the Home route move and the shell changes (expected unchanged apart from the redirect), a real phone browser, Safari, printing the new front page.
 - **Open:** team agreement on showing 7711 (D54); see the design log's Open list.
+
+## Deploy (2026-12-05)
+
+`npx expo export -p web` then `npx eas-cli deploy --prod`. On the live site: all routes above load directly, the front page shows, "Open the app" goes to `/home`, quick exit shows the plain background, and the demo matches the copy (2 of 64), rejects the unrelated image (30 of 64) and makes no non-GET requests. No console errors.
