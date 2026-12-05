@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useApp } from "@/components/AppProvider";
-import { FortMark } from "@/components/FortMark";
+import { Logo } from "@/components/Logo";
 import { SosButton } from "@/components/SosButton";
 
 type ScreenShellProps = PropsWithChildren<{
@@ -17,8 +17,15 @@ export function ScreenShell({ children, showSos = true }: ScreenShellProps) {
     <SafeAreaView edges={["top"]} style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.brand}>
-          <FortMark size={24} />
-          <Text style={[styles.brandName, { color: colors.text }]}>Mishigua</Text>
+          <Logo height={28} />
+          {/* The emblem is labelled "Mishigua"; the wordmark is not read twice. */}
+          <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            style={[styles.brandName, { color: colors.text }]}
+          >
+            Mishigua
+          </Text>
         </View>
         <View style={styles.actions}>
           {showSos && <SosButton size="compact" />}

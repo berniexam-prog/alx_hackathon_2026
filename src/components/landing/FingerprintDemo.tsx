@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FortMark } from "@/components/FortMark";
+import { DotGrid } from "@/components/DotGrid";
 import { useApp } from "@/components/AppProvider";
 import { workingCopyLuminance } from "@/lib/imageShieldPipeline";
 import { candidateHash, compareHashes, MATCH_THRESHOLD, referenceHashes } from "@/lib/phash";
@@ -97,7 +97,7 @@ export function FingerprintDemo() {
       <div className="demo-grids">
         <figure className="demo-figure">
           <div className="demo-grid">
-            <FortMark
+            <DotGrid
               size={GRID}
               bits={first ? hashToRows(first.hash) : EMPTY}
               color={colors.accent}
@@ -116,7 +116,7 @@ export function FingerprintDemo() {
         {second && (
           <figure className="demo-figure">
             <div className="demo-grid">
-              <FortMark
+              <DotGrid
                 size={GRID}
                 bits={hashToRows(second.photo.hash)}
                 color={second.result === "blocked" ? colors.danger : colors.muted}

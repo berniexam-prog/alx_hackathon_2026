@@ -39,6 +39,7 @@ export function landingCss(c: ThemeTokens, scheme: ColorScheme): string {
 .topbar { position: sticky; top: 0; z-index: 10; background: ${c.surface}; border-bottom: 1px solid ${hairline}; }
 .topbar-inner { display: flex; align-items: center; gap: 24px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-emblem { display: block; flex: none; }
 .brand-name { font-size: 17px; font-weight: 600; }
 .brand-amharic { font-size: 15px; color: ${c.muted}; }
 .nav { display: flex; gap: 4px; margin-left: 16px; }
@@ -68,6 +69,7 @@ export function landingCss(c: ThemeTokens, scheme: ColorScheme): string {
 /* Hero */
 .hero { padding: 96px 0 112px; }
 .hero-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
+.hero-logo { display: block; width: 128px; height: 128px; margin-bottom: 32px; }
 .hero h1 { font-size: clamp(38px, 4.8vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; max-width: 15ch; }
 .lede { margin-top: 24px; font-size: 19px; line-height: 30px; color: ${c.muted}; max-width: 34rem; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
@@ -153,6 +155,7 @@ export function landingCss(c: ThemeTokens, scheme: ColorScheme): string {
   .brand-amharic { display: none; }
   .topbar-inner { gap: 12px; }
   .hero { padding: 48px 0 64px; }
+  .hero-logo { width: 96px; height: 96px; margin-bottom: 24px; }
   .lede, .why-text, .stat-text { font-size: 17px; line-height: 27px; }
   .demo { padding: 20px; }
   .section-title { margin-bottom: 32px; }

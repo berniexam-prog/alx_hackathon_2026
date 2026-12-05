@@ -1,31 +1,18 @@
 import { StyleSheet, View } from "react-native";
 import { useApp } from "@/components/AppProvider";
 
-/**
- * The Mishigua mark ("her stronghold"): a fort gate drawn on the same 8 × 8 dot grid that
- * Image Shield uses to show a photo's 64-bit fingerprint (D54, D55).
- */
-const FORT = [
-  "11011011",
-  "11111111",
-  "11111111",
-  "11100111",
-  "11000011",
-  "11000011",
-  "11000011",
-  "11000011",
-];
+/** An 8 × 8 dot grid: how the front page draws a photo's 64-bit Image Shield fingerprint (D54). */
 
-type FortMarkProps = {
+type DotGridProps = {
   /** Whole mark, in px. Each dot is a third of a cell; the gaps keep it readable when small. */
   size?: number;
-  /** Rows of 8 "0"/"1" characters. Defaults to the fort. */
-  bits?: readonly string[];
+  /** Rows of 8 "0"/"1" characters. */
+  bits: readonly string[];
   color?: string;
   emptyColor?: string;
 };
 
-export function FortMark({ size = 24, bits = FORT, color, emptyColor }: FortMarkProps) {
+export function DotGrid({ size = 24, bits, color, emptyColor }: DotGridProps) {
   const { colors } = useApp();
   const cell = size / 8;
   const dot = Math.max(1, Math.round(cell * 0.72 * 2) / 2);

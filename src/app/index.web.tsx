@@ -1,7 +1,6 @@
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { useApp } from "@/components/AppProvider";
-import { FortMark } from "@/components/FortMark";
 import { FingerprintDemo } from "@/components/landing/FingerprintDemo";
 import { landingCss } from "@/components/landing/landingCss";
 
@@ -127,9 +126,9 @@ export default function FrontPage() {
       <header className="topbar">
         <div className="container topbar-inner">
           <a className="brand" href="/" aria-label="Mishigua, home">
-            <FortMark size={28} />
-            <span className="brand-name">Mishigua</span>
-            <span className="brand-amharic" lang="am">
+            <img className="brand-emblem" src="/brand/emblem-header.png" alt="Mishigua" width={37} height={28} />
+            <span className="brand-name" aria-hidden="true">Mishigua</span>
+            <span className="brand-amharic" lang="am" aria-hidden="true">
               ምሽጓ
             </span>
           </a>
@@ -170,6 +169,13 @@ export default function FrontPage() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-inner">
             <div className="hero-copy">
+              <img
+                className="hero-logo"
+                src={colorScheme === "dark" ? "/brand/logo-full-dark.png" : "/brand/logo-full.png"}
+                alt="Mishigua (ምሽጓ)"
+                width={128}
+                height={128}
+              />
               <h1 id="hero-title">Safety tools for women facing online abuse in Ethiopia</h1>
               <p className="lede">
                 Protect your photos, get help in one tap, and keep evidence for later. Your photos, contacts and
@@ -292,8 +298,8 @@ export default function FrontPage() {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="brand">
-            <FortMark size={24} />
-            <span className="brand-name">Mishigua</span>
+            <img className="brand-emblem" src="/brand/emblem-header.png" alt="Mishigua" width={32} height={24} />
+            <span className="brand-name" aria-hidden="true">Mishigua</span>
           </div>
           <p>
             Built for the BRUH-Enat Women’s Tech Innovation Hackathon 2026. A demo: listings are fictional and no real

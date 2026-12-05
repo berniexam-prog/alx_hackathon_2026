@@ -34,3 +34,11 @@ The website (task 009) drops judges straight into the app's Home tab. Nothing sa
 ## Deploy (2026-12-05)
 
 `npx expo export -p web` then `npx eas-cli deploy --prod`. On the live site: all routes above load directly, the front page shows, "Open the app" goes to `/home`, quick exit shows the plain background, and the demo matches the copy (2 of 64), rejects the unrelated image (30 of 64) and makes no non-GET requests. No console errors.
+
+## Logo (2026-12-05)
+
+Hamza's logo replaces the dot fort-gate mark (D55). Source files: `assets/images/brand/` (emblem, emblem-256, logo-full, logo-full-dark; made from Hamza's original.webp). A 128 × 96 copy of the emblem is used for headers (`Logo` component, label "Mishigua"; the wordmark next to it is hidden from screen readers so the name is read once). On the front page: emblem in the nav and footer, the full logo (light or dark text by appearance) above the hero headline, served from `public/brand/`. The dot grid stays only for the demo's fingerprints (`DotGrid`, formerly `FortMark`).
+
+App icon: `assets/images/icon.png`; `ios.icon` (the default `assets/expo.icon`) removed so iOS uses it. Android adaptive icon: new foreground and monochrome, background `#FFFFFF` (the old background image removed). New splash icon and web favicon.
+
+Checked at 360, 390 and 1280 px in light and dark (front page first screen and the app header, at 2×); no console errors or failed requests. In dark mode the logo's black hair and legs are low-contrast on the dark background; the white body and orange petals still carry the shape. The native icons and splash are not checked on a device yet.

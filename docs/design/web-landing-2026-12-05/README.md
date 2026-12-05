@@ -17,7 +17,7 @@ Method: the `charles-unslop` design skill (LemonFace0309/charles-skills, CC BY 4
 - **Character:** steady, private, warm.
 - **World:** her own phone, held close, and the small circle of up to 5 people she trusts. Spec plum is the accent; pink is SOS only; green means "stays on your device" only.
 - **Moment:** a live privacy proof. Pick a photo; Image Shield fingerprints it in the browser and shows the 64-bit hash as an 8 × 8 dot grid; pick a copy and see it match.
-- **Signature:** the 8 × 8 dot grid. It is the fingerprint, and (as a fort gate) the logo mark: Mishigua means "her stronghold".
+- **Signature:** the 8 × 8 dot grid: the fingerprint. It was also the logo mark (a fort gate) until Hamza's logo replaced it the same day (D55); it now appears only in the demo.
 - **Concept:** every part of the site shows what stays on your phone. Rules out stock photos, sign-up forms, "trusted by" claims and decoration that isn't the product.
 
 ## System
