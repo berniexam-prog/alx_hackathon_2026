@@ -5,7 +5,7 @@ import { ActionButton } from "@/components/ActionButton";
 import { useApp } from "@/components/AppProvider";
 
 /**
- * Consent Shield concept preview (task 007, D26). Everything here is
+ * Consent Shield concept preview (task 007, D42). Everything here is
  * simulated: no camera, no face detection, no network, nothing stored.
  */
 
