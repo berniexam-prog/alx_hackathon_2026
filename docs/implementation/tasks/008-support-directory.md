@@ -1,7 +1,7 @@
 # 008 — Support directory (real Ethiopian support services)
 
-**Status:** PLANNED — decisions D46–D51 locked by Hamza on 2026-12-05; team notice pending. Proposed copy and the entry list below need Hamza's approval before code. Build only after `main` is up to date. Branch `feat/support-directory`.
-**Sources:** [decision record](../safecircle-mobile-decision-record.md) **D19**, **D38**, **D46**–**D51**; [product spec](../../product-specs/safecircle.md) (Help, Pre-build safety dependency); [task 005](./005-report-helper-support-directory.md) (built the mock listings this replaces); [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen differs from it).
+**Status:** PLANNED — decisions D46–D52 locked (D52 supersedes D50) by Hamza on 2026-12-05; team notice pending. Proposed copy and the entry list below need Hamza's approval before code. Build only after `main` is up to date. Branch `feat/support-directory`.
+**Sources:** [decision record](../safecircle-mobile-decision-record.md) **D19**, **D38**, **D46**–**D52**; [product spec](../../product-specs/safecircle.md) (Help, Pre-build safety dependency); [task 005](./005-report-helper-support-directory.md) (built the mock listings this replaces); [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen differs from it).
 
 > **Self-contained:** a fresh session must be able to build this task from this file and the sources above, with no chat history.
 
@@ -17,8 +17,9 @@ Help → "Speak with a counselor" shows two fictional listings with no contact d
 |D47|An entry is verified when its contact detail appears on the organisation's own website or in an official UN or government publication. Each entry records the source link and the date it was checked. Hamza approves every entry before it ships. Services a source says have closed are excluded.|2026-12-05|
 |D48|The directory shows the honest privacy note below. The app makes no anonymity claim. It keeps no record of which entries were viewed or tapped (no history, analytics or logs).|2026-12-05|
 |D49|The fictional listings stay, in a separate section labelled "Demo examples" at the bottom, never mixed with real entries.|2026-12-05|
-|D50|Real individual counsellors (not part of an organisation) are a roadmap item, not in the demo. Adding them needs a licence or registration check, the person's written consent, and a call check. The demo examples show the idea with fictional people.|2026-12-05|
+|D50|_Superseded by D52._|2026-12-05|
 |D51|Layout: "In danger right now?" strip (Call police 991, SOS) at the top; real entries grouped by what they offer, each card showing its source and checked date; an honest empty state for a group with no verified entry; the privacy note; then Demo examples.|2026-12-05|
+|D52|Free and volunteer counselling (clinics offering free sessions, women volunteer counsellors and psychiatrists) is shown in the demo only as clearly labelled fictional examples in the Demo examples section: no real names, no working contact actions. Listing real ones, and how they would be checked, is a roadmap item for the pitch. Supersedes D50.|2026-12-05|
 
 ## Candidate entries (for approval)
 
@@ -33,7 +34,7 @@ Research 2026-12-05. Re-open each source on the day of build, record the date it
 |Association for Women's Sanctuary and Development (AWSAD), shelters|Shelter & safety|Call / website|awsadethiopia.org (not yet opened)|**Not yet:** check the site for a number and current services|
 |Setaweet Alegnta hotline 6388|—|—|[setaweet.com](https://www.setaweet.com/projects/alegnta): "Operating from 2019 to 2025"|**Excluded:** closed|
 
-No current Ethiopian counselling hotline was confirmed. The Counselling group therefore shows the empty state unless one is found and approved.
+No current Ethiopian counselling hotline was confirmed. The Counselling group shows the empty state unless one is found and approved. Free and volunteer counselling is shown only as fictional examples (D52).
 
 ## Proposed screens and copy (for approval)
 
@@ -51,17 +52,20 @@ No current Ethiopian counselling hotline was confirmed. The Counselling group th
 **Support directory screen**
 - Eyebrow "Help / Support directory" · Title "Support you can reach" · Intro "Services in Ethiopia that help women after violence, online or offline."
 - **Danger strip** (danger colour border): "In danger right now?" · buttons `Call police (991)` (opens the dialer, as on the Emergency screen) and `SOS` (the existing `SosButton`, so the D44 confirmation applies).
-- **Groups**, in this order: "Legal aid", "Care in person", "Shelter & safety", "Counselling". A group with no approved entry shows: "No verified [group] service yet. We only list services with an official source."
+- **Groups**, in this order: "Legal aid", "Care in person", "Shelter & safety", "Counselling". A group with no approved entry shows: "No verified [group] service yet. We only list services with an official source." The Counselling group adds: "See the examples below for what's coming."
 - **Card:** name · "Free" pill where the source says so · one-line description · languages if known · action buttons (`Call 7711`, `Directions`, `Website`) · muted line "Source: [label] · checked [d Mmm yyyy]". The source label opens the source link in the browser.
 - **Privacy note:** "SafeCircle doesn't save or share which service you look at. If you call, the organisation will see your phone number, and the call will appear in your phone's call history. You can ask them how they keep your information private."
-- **Demo examples** heading, with the pill "Planned feature": "Coming later: verified independent counsellors. These examples are fictional, not real people." Then the two existing fictional cards, each with the "Demo listing" pill and no actions.
+- **Demo examples** heading, with the pill "Planned feature": "Coming next: free and volunteer counsellors, checked by SafeCircle before they're listed. These examples are fictional, not real people." Then three fictional cards, each with an "Example" pill and no actions (D52):
+  - "Example clinic" · "Free sessions · women counsellors available · Addis Ababa"
+  - "Example volunteer psychiatrist" · "Woman · Amharic, Afaan Oromo"
+  - "Example volunteer counsellor" · "Recovery after online abuse · Woman"
 - **Error:** if the dialer, browser or maps can't open: "We couldn't open [the phone dialer / your browser / maps]. [Dial 7711 yourself / The address is: …]". Shown inline under the card.
 - "Back to Help" button stays.
 
 ## Technical plan
 
 - `src/data/supportDirectory.ts`: typed, static entries `{ id, name, group, description, free?, languages?, actions: ({ kind: "call"; number } | { kind: "directions"; query } | { kind: "website"; url })[], source: { label, url }, checkedOn: "YYYY-MM-DD" }`. Real entries only.
-- `src/data/counselors.ts` keeps the fictional entries; rename the export to `demoCounselors` and reword them as independent counsellors (proposed: "Independent counsellor (example)", focus "Recovery after online abuse"; "Independent counsellor (example)", focus "Coping with harassment"). No real names.
+- `src/data/counselors.ts` keeps only fictional entries: rename the export to `demoCounselors` and replace the two listings with the three examples above. No real names, no contact fields.
 - Actions use `openUrl` from `src/lib/handoff.ts`: `tel:<number>`, `https://www.google.com/maps/search/?api=1&query=<encoded>` (the same Google Maps form as TD8/D24), and `https://` website links. No new packages and no new permissions.
 - Pure helper `src/lib/supportDirectory.ts`: `entriesByGroup()`, `dialUrl()`, `directionsUrl()`, `formatChecked()`. Test with `node --test` like the other helpers (`test:support` script).
 - No storage, no network calls, no logging of taps. Quick exit already covers the route through the root overlay.
@@ -74,7 +78,7 @@ No current Ethiopian counselling hotline was confirmed. The Counselling group th
 4. If a handoff fails, the inline error appears and the screen stays usable.
 5. The danger strip's police button opens the 991 dialer; its SOS button opens the D44 "Send SOS?" confirmation.
 6. Empty groups show the empty-state text, not a blank space.
-7. The privacy note and the "Demo examples" section match the approved copy, and the demo cards have no actions.
+7. The privacy note and the "Demo examples" section match the approved copy; every example card has the "Example" pill and no actions.
 8. Nothing is written to storage and nothing is logged when browsing or tapping.
 9. Light and dark mode, a small phone (iPhone SE size), large text, and screen-reader labels on every button all work.
 10. Quick exit works from the directory.

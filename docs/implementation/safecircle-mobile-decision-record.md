@@ -71,8 +71,9 @@ Hamza decided these on 2026-12-05 (task 008); team notice pending. They amend D1
 |D47|An entry is verified when its contact detail appears on the organisation's own website or in an official UN or government publication. Each entry records the source link and the date it was checked; Hamza approves every entry before it ships. Services a source says have closed are excluded (e.g. Setaweet Alegnta 6388, closed 2025).|2026-12-05|LOCKED|
 |D48|The directory shows this note and makes no anonymity claim: "SafeCircle doesn't save or share which service you look at. If you call, the organisation will see your phone number, and the call will appear in your phone's call history. You can ask them how they keep your information private." The app keeps no record of which entries were viewed or tapped.|2026-12-05|LOCKED|
 |D49|The fictional counsellor listings stay, in a separate section labelled "Demo examples" at the bottom of the directory, never mixed with real entries.|2026-12-05|LOCKED|
-|D50|Real individual counsellors (not part of an organisation) are a roadmap item, not in the demo. Adding them needs a licence or registration check, the person's written consent, and a call check. The demo examples show the idea with fictional people.|2026-12-05|LOCKED|
+|D50|Real individual counsellors (not part of an organisation) are a roadmap item, not in the demo. Adding them needs a licence or registration check, the person's written consent, and a call check. The demo examples show the idea with fictional people.|2026-12-05|SUPERSEDED by D52|
 |D51|Directory layout: an "In danger right now?" strip (Call police 991, SOS) at the top; real entries grouped by what they offer, each card showing its source and checked date; an honest empty state for a group with no verified entry; the D48 note; then Demo examples.|2026-12-05|LOCKED|
+|D52|Free and volunteer counselling (clinics offering free sessions, women volunteer counsellors and psychiatrists) is shown in the demo only as clearly labelled fictional examples in the Demo examples section: no real names, no working contact actions. Listing real ones, and how they would be checked, is a roadmap item for the pitch. Supersedes D50.|2026-12-05|LOCKED|
 
 ## Deferred to later phases
 
@@ -95,4 +96,4 @@ Hamza decided these on 2026-12-05 (task 008); team notice pending. They amend D1
 
 ## Superseding decisions
 
-D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D46 and D49 amend D19 (counsellor listings). D11, D13, D14, D15 and D24 remain in force.
+D26 supersedes D8 and D9; D28 supersedes D12; D29 supersedes D10 (2026-12-05). D41 amends D33. D46 and D49 amend D19 (counsellor listings). D52 supersedes D50. D11, D13, D14, D15 and D24 remain in force.

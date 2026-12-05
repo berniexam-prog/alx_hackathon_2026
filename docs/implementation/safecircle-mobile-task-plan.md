@@ -13,7 +13,7 @@
 |003|[Image Shield](./tasks/003-image-shield.md)|001|Native pixel-decoder spike and fixtures must prove the required match behavior without false-blocking the unrelated image.|
 |004|[Evidence Vault](./tasks/004-evidence-vault.md)|001|Verify backup-exclusion options on iOS/Android and disclose any limitation before storage ships.|
 |005|[Report Helper and support directory](./tasks/005-report-helper-support-directory.md)|001|Use fictional counselor data; verified hotline details are separately gated by 002 readiness.|
-|008|[Support directory](./tasks/008-support-directory.md)|005|D46–D51 locked 2026-12-05. Hamza approves each entry and the copy before code; build after `main` is up to date.|
+|008|[Support directory](./tasks/008-support-directory.md)|005|D46–D52 locked 2026-12-05 (D52 supersedes D50). Hamza approves each entry and the copy before code; build after `main` is up to date.|
 |007|[Consent Shield concept preview](./tasks/007-consent-shield-preview.md)|003|Screens and copy approved by Hamza before code; lowest priority, first to cut (**D45**).|
 |006|[AI companion integration](./tasks/006-ai-companion-integration.md)|001|Blocked on teammate-owned API and UX/safety handoff (**D20**); AI behavior remains teammate-owned.|
 
