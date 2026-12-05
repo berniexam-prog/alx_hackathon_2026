@@ -1,6 +1,6 @@
 # 003 — Image Shield
 
-**Status:** BUILT, awaiting on-device check (2026-12-05) — branch `feat/image-shield` (based on `feat/report-helper-support`, because that branch introduces the `protect/` route folder).
+**Status:** BUILT; passed on Android (2026-12-05), iOS not yet checked — branch `feat/image-shield` (based on `feat/report-helper-support`, because that branch introduces the `protect/` route folder).
 **Approved visual baseline:** [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (`imageScreen()`).
 **Sources:** [product spec](../../product-specs/safecircle.md) §Image Shield, [technical design](../safecircle-mobile-technical-design.md) §Image Shield and §Perceptual hash, [decision record](../safecircle-mobile-decision-record.md), [technical decisions](../technical-decisions.md).
 
@@ -61,7 +61,7 @@ Image Shield is a must-ship feature: the user protects a photo by keeping only i
 - [ ] Picker cancellation has no side effect; temporary outputs are deleted on success and failure.
 - [ ] Only the reference hashes are retained locally.
 - [ ] Types, lint, unit tests and iOS/Android JS bundle export pass.
-- [ ] Hamza checks the flow on physical iOS and Android devices.
+- [x] Hamza checked the flow on a physical Android phone (2026-12-05): all passed. iOS still to check.
 
 ## Found while building (resolved with the owner)
 
@@ -102,7 +102,9 @@ At 12: no missed matches on images with content, **0 of 1,766 unrelated pairs bl
 
 **Automated checks (2026-12-05):** `npx tsc --noEmit` passes; `npx expo lint` passes; `npm run test:phash` 8/8; `npx expo export --platform android --platform ios` bundles both and compiles to Hermes bytecode. No `console`, `fetch` or other network call in the Image Shield files. Large photos are decoded natively at ≤ 1024 px (`maxWidth`/`maxHeight`) before the 128 px resize. `npx expo-doctor` not run (needs network; the plan notes it was blocked before too).
 
-**Not yet verified:** running on a phone (Hermes at runtime, picker, ImageManipulator output size/orientation, cleanup of cached copies, large-photo memory, light/dark appearance, small screens), and ordinary photos rather than wallpapers.
+**On-device (2026-12-05, Hamza, Android, Expo Go):** all checks passed: same photo, screenshot (resized) and lightly cropped copy matched; unrelated photo allowed; picker cancel, app restart (reference kept), airplane mode and dark mode as expected.
+
+**Not yet verified:** iOS; large-photo memory measured (only "not slow" observed); cleanup of cached copies inspected on disk.
 
 ## Completion brief (given to the owner)
 
