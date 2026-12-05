@@ -1,6 +1,6 @@
 # 007 — Consent Shield concept preview
 
-**Status:** PLANNED (2026-12-05) — screens and copy awaiting Hamza's approval. Branch `feat/consent-preview` (based on `feat/image-shield`).
+**Status:** BUILT, awaiting on-device check (2026-12-05) — screens and copy approved. Branch `feat/consent-preview` (based on `feat/image-shield`).
 **Sources:** [decision record](../safecircle-mobile-decision-record.md) **D26**, [task 003](./003-image-shield.md), [mobile mockup](../../mockups/safecircle-mobile-mockup.html) (visual style only; this screen is not in it).
 
 ## Why
@@ -15,6 +15,7 @@ The team's real idea is bigger than Image Shield: social platforms protect the *
 |---|---|---|
 |1|Concept preview only: no face detection or recognition, no biometric data, every result simulated and labelled as such (D26).|2026-12-05|
 |2|Lowest priority: first thing to cut if time is short. SOS and the AI chat come first.|2026-12-05|
+|3|No camera: Step 1 shows a still illustration and a simulated progress line. No camera permission, no `expo-camera` (Hamza, Question 1 = a).|2026-12-05|
 
 ## Proposed screens and copy (for approval)
 
@@ -34,7 +35,7 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 **Step 1 — "1. Verify it's you"**
 - Text: "When you create an account, a short live video proves you are the account owner."
 - Button: "Start verification" → for ~2 s shows "Checking it's really you… (simulated)" → then "✓ Verified (simulated)".
-- *See Open question 1 about the camera.*
+- No camera: a still illustration (simple face-outline shape drawn with views, no photo) above the button.
 
 **Step 2 — "2. Choose your permission"** (enabled after Step 1)
 - Text: "When someone posts content that shows you, the platform follows your choice."
@@ -48,15 +49,17 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 - Button: "Simulate an upload"
 - Result banner, by permission:
   - Block: "**Blocked.** The upload showed you, and your setting is Block automatically. The poster is told it can't be published."
-  - Ask: "**Waiting for you.** An upload shows you. Do you approve it?" with buttons "Approve" → "**Approved.** It is now posted." and "Decline" → "**Declined.** It is not posted."
+  - Ask: "**Waiting for you.** An upload shows you. Do you approve it?" with buttons "Approve" → "**Approved.** It is now posted." and "Decline" → "**Declined.** It is not posted." Under the banner, muted: "For sensitive content, you would confirm with a short live video."
   - Allow: "**Posted.** Your setting is Allow."
 - Link: "Start over" (resets all steps).
 
 **"What it would take" (collapsed section, for judges)**
-- "Platforms would need to agree to check uploads, as some already do for StopNCII hashes."
+- "Platforms would need to agree to check uploads, as some already do for known abusive images."
+- "You enrol your face once. When an upload matches it, the request comes to you, and the poster is never told who you are."
 - "Face data is highly sensitive: it must be protected, minimised and deletable on request."
 - "Lookalikes, twins and group photos need human review and an appeal route."
 - "News and public-interest content need clear exceptions."
+- "You can withdraw an approval at any time and the post is taken down."
 - "Today, SafeCircle's working Image Shield protects specific photos without storing any face data."
 
 ## Out of scope
@@ -65,16 +68,16 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 
 ## Open questions (one at a time)
 
-1. **Camera in Step 1** — (a) *recommended:* no camera; a still illustration and a simulated progress line. No new permission, consistent with "nothing leaves your device". (b) Open a live camera preview for realism, process nothing, record nothing; adds a camera permission prompt and `expo-camera`.
-2. Name "Consent Shield" — keep, or the team's own name?
-3. Copy above — approve or edit.
+1. ~~Camera in Step 1~~ — decided: no camera (Locked decision 3).
+2. ~~Name~~ — decided: "Consent Shield" (Hamza, 2026-12-05).
+3. ~~Copy~~ — approved by Hamza 2026-12-05 with two additions: the sensitive-content live-video note and the withdraw-approval line (coercion safeguard). Claude's calls, flagged to Hamza: softer StopNCII wording ("known abusive images") and the added routing line ("You enrol your face once…").
 
 ## Tests
 
 - Each step unlocks in order; each permission gives its result; Ask → Approve/Decline both work; Start over resets; leaving the screen resets.
 - The "Concept preview" notice is visible without scrolling on a small phone.
 - Light/dark mode; screen reader reads the notice and results; Quick exit works.
-- No camera/network/storage calls (unless Question 1 = b, then camera only).
+- No camera, network or storage calls.
 
 ## Acceptance criteria
 
@@ -87,9 +90,14 @@ One screen, `Protect → Consent Shield`, reached from a new card on the Protect
 |What was found|Owner's decision|Date|
 |---|---|---|
 
-## Verification
+## Verification (2026-12-05)
 
-_Pending._
+- Built: `src/components/ConsentShieldPreview.tsx`, route `src/app/(tabs)/protect/consent-shield.tsx`, Consent Shield card (with "Concept preview" pill) on the Protect tab.
+- `npx tsc --noEmit` passes; `npx expo lint` passes; `npx expo export --platform android --platform ios` bundles both.
+- No camera, network, storage or logging calls in the component (scanned). State resets when the screen loses focus.
+- Copy matches this doc; straight apostrophes became typographic (’) to satisfy lint.
+
+**Not yet verified:** on a phone (step order, all three permission paths, Approve/Decline, Start over, leaving resets, small screen, dark mode, screen reader).
 
 ## Completion brief
 
